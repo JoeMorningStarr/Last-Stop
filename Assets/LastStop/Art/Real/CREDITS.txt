@@ -1,0 +1,15 @@
+Realistic props in this folder come from Poly Haven (https://polyhaven.com/models), released under CC0 (public domain).
+Source files were taken from the GitHub mirror Igrium/polyhaven-models, converted to FBX with Blender
+(LOD and physics meshes removed), and textures downscaled to 256-1024 px.
+Models: plastic_monobloc_chair_01, wooden_table_01, wooden_picnic_table, wooden_barrel_01a, cardboard_box_01, cardboard_box_01b,
+jug_01, ceramic_vase_03, potted_plant_02, planter_box_01, coffee_cart_01, metal_trash_can_rust, barrel_02, barrel_03, old_tyre,
+lubricant_spray, multi_cleaner_5_litre, covered_car, can_rusted, barrel_stove, industrial_wall_sconce, modular_airduct_rectangular_01,
+utility_box_01, utility_box_02, exterior_aircon_unit, concrete_road_barrier, concrete_road_barrier_02, television_01.
+
+Second batch (downloaded from polyhaven.com, CC0, 1k textures downscaled to 512-1024 px):
+bench_vice_01, brass_diya_lantern, brass_pot_01, brass_pot_02, carved_wooden_plate, cement_bag, ceramic_pot, compost_bags, fire_hydrant,
+folding_wooden_stool, food_apple_01, food_lime_01, food_pomegranate_01, hand_truck, hanging_industrial_lamp, industrial_storage_cart,
+ladder_sectioned_01, metal_stool_01, metal_tool_chest, metal_toolbox, modular_chainlink_fence, modular_street_seating, painted_wooden_bench,
+pipe_wrench, planter_pot_clay, plastic_crate_01, plastic_crate_02, portable_welding_cart, potted_plant_04, power_box_01, propane_tank,
+rusted_wheel_rim_01, small_lpg_tank, street_lamp_01, street_lamp_02, tire_pump, tool_cart, trashbag, vintage_oil_lamp, vintage_suitcase,
+wall_clock, wicker_basket_01, wicker_basket_02, wooden_bucket_01, wooden_crate_01, wooden_crate_02, wooden_lantern_01, wooden_stool_01, worn_metal_rack.

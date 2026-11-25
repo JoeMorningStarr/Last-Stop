@@ -1,0 +1,4 @@
+Surface textures from ambientCG (https://ambientcg.com), CC0 1.0 (public domain), downscaled to 512/1024 px:
+floor = PavingStones150, wall = PaintedPlaster006, stone = Bricks109A, concrete = Concrete031,
+corrugated = CorrugatedSteel009, brick = Bricks105, platform = Tiles139, railbed = Gravel043, wood = Planks037A.
+"<name>_n" files are the matching OpenGL normal maps.

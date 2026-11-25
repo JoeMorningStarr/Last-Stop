@@ -1,0 +1,7 @@
+Pack: Modular Streets
+Author: Quaternius
+Source URL: https://quaternius.com/packs/modularstreets.html
+License: CC0 (screenshot saved as license.png)
+Files: 25 FBX (streets, intersections, bridges, signs, streetlights, traffic lights; Streets_all.fbx = all pieces in one file)
+Textures: none needed - colors are stored as materials inside the FBX files
+Known issues: bridge/water/elevated pieces are not needed for the market; street tile = 200x200 units, scale not checked against the characters yet

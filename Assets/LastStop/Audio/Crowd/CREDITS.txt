@@ -1,0 +1,3 @@
+Crowd sounds: "Free Crowd Cheering Sounds" by Gregor Quendel, from OpenGameArt.org
+https://opengameart.org/content/free-crowd-cheering-sounds  -  licensed CC-BY 4.0 (credit required).
+Tracks 05, 06, 07 and 09, converted to mono Ogg Vorbis with short fades (cheer_0, cheer_1, loop_0, loop_1).

@@ -1,0 +1,140 @@
+{
+ "Ch06": {
+  "Ch06_body": {
+   "tex": "NPC_Ch06__Ch06_body.png",
+   "alpha": false
+  },
+  "Ch06_body1": {
+   "tex": "NPC_Ch06__Ch06_body1.png",
+   "alpha": false
+  },
+  "Ch06_eyelashes": {
+   "tex": "NPC_Ch06__Ch06_eyelashes.png",
+   "alpha": true
+  }
+ },
+ "Ch07": {
+  "Ch07_body": {
+   "tex": "NPC_Ch07__Ch07_body.png",
+   "alpha": false
+  },
+  "Ch07_hair": {
+   "tex": "NPC_Ch07__Ch07_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch08": {
+  "Ch08_body": {
+   "tex": "NPC_Ch08__Ch08_body.png",
+   "alpha": false
+  },
+  "Ch08_body1": {
+   "tex": "NPC_Ch08__Ch08_body1.png",
+   "alpha": false
+  },
+  "Ch08_hair": {
+   "tex": "NPC_Ch08__Ch08_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch12": {
+  "Ch12_body": {
+   "tex": "NPC_Ch12__Ch12_body.png",
+   "alpha": false
+  },
+  "Ch12_hair": {
+   "tex": "NPC_Ch12__Ch12_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch21": {
+  "Ch21_body": {
+   "tex": "NPC_Ch21__Ch21_body.png",
+   "alpha": false
+  },
+  "Ch21_hair": {
+   "tex": "NPC_Ch21__Ch21_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch23": {
+  "Ch23_body": {
+   "tex": "NPC_Ch23__Ch23_body.png",
+   "alpha": false
+  },
+  "Ch23_hair": {
+   "tex": "NPC_Ch23__Ch23_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch26": {
+  "Ch26_body": {
+   "tex": "NPC_Ch26__Ch26_body.png",
+   "alpha": false
+  },
+  "Ch26_hair": {
+   "tex": "NPC_Ch26__Ch26_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch27": {
+  "Ch27_body": {
+   "tex": "NPC_Ch27__Ch27_body.png",
+   "alpha": false
+  },
+  "Ch27_hair": {
+   "tex": "NPC_Ch27__Ch27_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch31": {
+  "Ch31_body": {
+   "tex": "NPC_Ch31__Ch31_body.png",
+   "alpha": false
+  },
+  "Ch31_hair": {
+   "tex": "NPC_Ch31__Ch31_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch33": {
+  "Ch33_body": {
+   "tex": "NPC_Ch33__Ch33_body.png",
+   "alpha": false
+  },
+  "Ch33_hair": {
+   "tex": "NPC_Ch33__Ch33_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch37": {
+  "Ch37_hair": {
+   "tex": "NPC_Ch37__Ch37_hair.png",
+   "alpha": true
+  },
+  "Ch38_body": {
+   "tex": "NPC_Ch37__Ch38_body.png",
+   "alpha": false
+  }
+ },
+ "Ch41": {
+  "Ch41_body": {
+   "tex": "NPC_Ch41__Ch41_body.png",
+   "alpha": false
+  },
+  "Ch41_hair": {
+   "tex": "NPC_Ch41__Ch41_hair.png",
+   "alpha": true
+  }
+ },
+ "Ch42": {
+  "Ch42_Body": {
+   "tex": "NPC_Ch42__Ch42_Body.png",
+   "alpha": false
+  },
+  "Ch42_Hair": {
+   "tex": "NPC_Ch42__Ch42_Hair.png",
+   "alpha": true
+  }
+ }
+}

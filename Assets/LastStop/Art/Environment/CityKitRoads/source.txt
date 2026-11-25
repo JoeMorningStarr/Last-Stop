@@ -1,0 +1,12 @@
+Pack: City Kit (Roads) - barriers and street props only (no road tiles)
+Author: Kenney
+Source URL: https://kenney.nl/assets/city-kit-roads
+License: CC0 (License.txt included)
+Files: 16 FBX
+  Barriers: construction-barrier, construction-fence, construction-cone, construction-light,
+            road-straight-barrier, road-straight-barrier-half, road-straight-barrier-end, road-side-barrier,
+            road-bend-barrier, road-bend-square-barrier, road-end-barrier, road-crossroad-barrier, road-intersection-barrier
+            (road-*-barrier files are the rails only, made to sit along road edges)
+  Props: dumpster (trash bin), road-sign-empty, road-sign-empty-hanging (blank sign - can be used as a shop sign)
+Textures: Textures/colormap.png (FBX files point to Textures\colormap.png)
+Known issues: road tiles deliberately not taken (Quaternius Modular Streets is the road system); scale not checked vs characters

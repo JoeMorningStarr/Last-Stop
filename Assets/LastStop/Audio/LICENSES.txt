@@ -1,0 +1,9 @@
+Sound effects in SFX/ come from three packs by Kenney (www.kenney.nl), all released under CC0 1.0 (public domain):
+  - Impact Sounds  (hits, footsteps, crates, KO, block, parry, special)  via github.com/Boyquotes/kenney-impact-sounds-for-godot
+  - RPG Audio      (swings, dodge, coins, wing flaps)                   via github.com/Boyquotes/kenney-rpg-audio-for-godot
+  - Interface Sounds (menu clicks, pickups, warning)                   via github.com/Calinou/kenney-interface-sounds
+  - Music Jingles  (area clear, win, lose)                             via github.com/Boyquotes/kenney-music-jingles-for-godot
+Files were renamed by role (hit_0.ogg etc.); the audio itself is unchanged.
+
+Music/theme.ogg : menu and in-game background music, supplied by the team (converted from videoplayback.m4a, trimmed to 3:32 with short fades).
+  SOURCE / LICENSE: fill in where the track comes from before submitting.

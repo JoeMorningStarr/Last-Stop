@@ -1,0 +1,13 @@
+Pack: Building Kit
+Author: Kenney
+Source URL: https://kenney.nl/assets/building-kit
+License: CC0 (License.txt included)
+Files: 21 FBX
+  Doors: door-rotate-square-a/b/c/d, door-rotate-round-a
+  Wall openings: wall-doorway-square, wall-doorway-wide-square (shop entrance)
+  Windows: wall-window-square, wall-window-square-detailed, wall-window-wide-square, wall-window-wide-square-detailed
+  Boarded-up: barricade-doorway-a/b/c, barricade-window-a/b/c (wooden planks over openings)
+  Metal panels: plating, plating-wide, plating-detailed, plating-detailed-wide (corrugated metal - proposed stand-in for roll-up shutters)
+Textures: Textures/colormap.png (FBX files point to Textures\colormap.png)
+Chosen over Kenney Modular Buildings: separate door/window/wall-opening pieces that can be placed on the shop fronts
+Known issues: wall pieces may not match the scale of City Kit Commercial or Quaternius - integration lead to check; doors are separate meshes from the doorway walls

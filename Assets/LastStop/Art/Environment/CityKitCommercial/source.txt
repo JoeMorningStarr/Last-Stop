@@ -1,0 +1,7 @@
+Pack: City Kit (Commercial)
+Author: Kenney
+Source URL: https://kenney.nl/assets/city-kit-commercial
+License: CC0 (License.txt included)
+Files: 41 FBX (buildings a-n, skyscrapers a-e, low-detail buildings, awnings, overhangs, parasols)
+Textures: Textures/colormap.png (added from the original Kenney download)
+Known issues: background use only (per guide); scale not checked against the characters yet - integration lead must check in the engine

@@ -1,0 +1,233 @@
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+public partial class HUD
+{
+    static readonly Color MenuInk = new Color(0.075f, 0.061f, 0.052f, 0.97f);
+    static readonly Color MenuSurface = new Color(0.20f, 0.15f, 0.11f);
+    static readonly Color MenuAccent = new Color(0.93f, 0.64f, 0.33f);
+    static readonly Color MenuQuiet = new Color(0.71f, 0.65f, 0.57f);
+    static readonly string[] ChapterLabels = { "THE MARKET", "THE WORKSHOP", "THE STATION" };
+    static readonly string[] ResultLabels = { "TIME", "ENEMIES DEFEATED", "BEST COMBO", "DAMAGE TAKEN", "PARRIES", "SECRETS" };
+
+    GameObject chaptersPanel, cheatsPanel;
+    RectTransform resultsCard, rankBadge;
+    CanvasGroup resultsOpacity;
+    Text[] resultValues;
+    Text cheatHealth, cheatDestination;
+    Button cheatDefeat;
+    int cheatChapter, resultScore;
+    float resultsOpened;
+
+    void BuildMenus(Action restart, Action start, Action exit, Action menu, Action pause)
+    {
+        var pauseShade = Stretch("Pause", transform, new Color(0.039f, 0.023f, 0.020f, 0.72f));
+        pauseShade.GetComponent<Image>().raycastTarget = true;
+        pausePanel = pauseShade.gameObject;
+        var pauseCard = MenuCard(pauseShade, "PAUSED", new Vector2(570, 620));
+        SettingsOutline(pauseCard);
+        MenuAction("RESUME", pauseCard, 150, pause, true);
+        MenuAction("SETTINGS", pauseCard, 238, OpenSettings);
+        MenuAction("RESTART STAGE", pauseCard, 326, restart);
+        MenuAction("MAIN MENU", pauseCard, 414, menu);
+        if (GameManager.I != null && GameManager.I.DeveloperToolsAvailable)
+            MenuAction("CHEATS", pauseCard, 502, () => GameManager.I.OpenDeveloperPanel());
+        pausePanel.SetActive(false);
+
+        var main = Stretch("Main Menu", transform, new Color(0.041f, 0.036f, 0.035f, 0.80f));
+        menuPanel = main.gameObject;
+        if (ga != null && ga.spVignette != null) Stretch("Vignette", main, Color.white, ga.spVignette);
+        var composition = Rect("Menu Composition", main, CC, Vector2.zero, new Vector2(1470, 870));
+        var nader = Resources.Load<Texture2D>("NaderMenuArt");
+        var cutout = Resources.Load<Shader>("MenuCutout");
+        if (nader != null && cutout != null)
+        {
+            float height = 654f;
+            float width = height * nader.width / nader.height;
+            var image = Picture(nader, composition, BC, new Vector2(495f, 18f), new Vector2(width, height));
+            menuCutoutMaterial = new Material(cutout);
+            image.material = menuCutoutMaterial;
+        }
+        if (ga != null && ga.menuHero != null)
+            Picture(ga.menuHero, composition, BC, new Vector2(245, 0), new Vector2(405, 860));
+
+        Panel("Title Rule", composition, TL, new Vector2(28, -108), new Vector2(124, 3), MenuAccent);
+        if (Loc.Arabic && ga != null && ga.titleArabic != null)
+            Picture(ga.titleArabic, composition, TL, new Vector2(26, -137), new Vector2(510, 126));
+        else
+            Label("LAST STOP", composition, TL, new Vector2(23, -126), new Vector2(645, 140), 112, TextAnchor.MiddleLeft, Cream);
+        FlatChoice("START GAME", composition, TL, new Vector2(24, -326), new Vector2(500, 74), start, 42);
+        FlatChoice("CHAPTER SELECT", composition, TL, new Vector2(24, -410), new Vector2(500, 74), () => ShowChapters(true), 37);
+        FlatChoice("SETTINGS", composition, TL, new Vector2(24, -494), new Vector2(500, 74), OpenSettings, 37);
+        FlatChoice("EXIT", composition, TL, new Vector2(24, -578), new Vector2(500, 74), exit, 37);
+        menuPanel.SetActive(false);
+
+        var select = Stretch("Chapter Select", transform, new Color(0.023f, 0.03f, 0.05f, 0.94f));
+        select.GetComponent<Image>().raycastTarget = true;
+        chaptersPanel = select.gameObject;
+        var chapterCard = MenuCard(select, "CHAPTER SELECT", new Vector2(780, 530));
+        SettingsOutline(chapterCard);
+        for (int i = 0; i < ChapterLabels.Length; i++)
+        {
+            int chapter = i + 1;
+            FlatChoice(ChapterLabels[i], chapterCard, TC, new Vector2(0, -140 - i * 62), new Vector2(480, 60),
+                () => { if (GameManager.I != null) GameManager.I.StartChapter(chapter); }, 31);
+        }
+        MenuAction("BACK", chapterCard, 408, () => ShowChapters(false));
+        chaptersPanel.SetActive(false);
+
+        BuildCheats();
+        BuildResults(restart, menu);
+    }
+
+    Material menuCutoutMaterial;
+
+    RectTransform MenuCard(Transform parent, string title, Vector2 size)
+    {
+        var card = Panel(title, parent, CC, Vector2.zero, size, MenuInk);
+        Panel("Heading Rule", card, TC, new Vector2(0, -110), new Vector2(size.x - 120, 1), MenuQuiet);
+        Label(title, card, TC, new Vector2(0, -28), new Vector2(size.x - 74, 86), 63,
+            TextAnchor.MiddleCenter, Cream, false);
+        return card;
+    }
+
+    Button MenuAction(string caption, Transform card, float top, Action action, bool primary = false)
+        => FlatChoice(caption, card, TC, new Vector2(0, -top), new Vector2(480, 72), action, primary ? 34 : 28);
+
+    Button FlatChoice(string caption, Transform parent, Vector2 anchor, Vector2 position, Vector2 size, Action action, int fontSize)
+    {
+        var row = Rect("MenuChoice", parent, anchor, position, size);
+        var image = row.gameObject.AddComponent<Image>();
+        var button = row.gameObject.AddComponent<Button>();
+        button.targetGraphic = image;
+        var colors = button.colors;
+        colors.normalColor = Color.clear;
+        colors.highlightedColor = new Color(0.84f, 0.52f, 0.27f, 0.10f);
+        colors.selectedColor = new Color(0.84f, 0.52f, 0.27f, 0.17f);
+        colors.pressedColor = new Color(0.84f, 0.52f, 0.27f, 0.28f);
+        colors.disabledColor = Color.clear;
+        button.colors = colors;
+        Label(caption, row, new Vector2(0f, 0.5f), new Vector2(30, 0), new Vector2(size.x - 46, size.y),
+            fontSize, TextAnchor.MiddleLeft, Cream, false);
+        button.onClick.AddListener(() => { Sfx.Play(Sfx.Kind.Click); action(); });
+        return button;
+    }
+
+    void ShowChapters(bool open)
+    {
+        chaptersPanel.SetActive(open);
+        if (open) chaptersPanel.transform.SetAsLastSibling();
+    }
+
+    void BuildCheats()
+    {
+        var shade = Stretch("Cheats", transform, new Color(0.024f, 0.035f, 0.059f, 0.94f));
+        shade.GetComponent<Image>().raycastTarget = true;
+        cheatsPanel = shade.gameObject;
+        var card = MenuCard(shade, "CHEATS", new Vector2(1110, 745));
+        SettingsOutline(card);
+        cheatDestination = Label("", card, TC, new Vector2(0, -118), new Vector2(940, 44), 28, TextAnchor.MiddleCenter, MenuAccent, false);
+
+        for (int i = 0; i < ChapterLabels.Length; i++)
+        {
+            int chapter = i;
+            MakeButton(ChapterLabels[i], card, TC, new Vector2((i - 1) * 334, -170), new Vector2(304, 64), MenuSurface,
+                () => { cheatChapter = chapter; UpdateCheatLabels(); }, 23);
+        }
+
+        string[] encounters = { "FIRST FIGHT", "SECOND FIGHT", "THIRD FIGHT", "BOSS FIGHT" };
+        for (int i = 0; i < encounters.Length; i++)
+        {
+            int destination = i;
+            MakeButton(encounters[i], card, TC, new Vector2((i - 1.5f) * 250, -263), new Vector2(231, 76),
+                i == 3 ? MenuAccent : MenuSurface,
+                () => GameManager.I.DeveloperGo(cheatChapter, destination), 23);
+        }
+
+        var health = MakeButton("UNLIMITED HEALTH", card, TC, new Vector2(-252, -388), new Vector2(480, 76), MenuSurface,
+            () => { GameManager.I.DeveloperToggleHealth(); UpdateCheatLabels(); }, 25);
+        cheatHealth = health.GetComponentInChildren<Text>();
+        MakeButton("HEAL / REVIVE PLAYERS", card, TC, new Vector2(252, -388), new Vector2(480, 76), MenuSurface,
+            () => GameManager.I.DeveloperHeal(), 25);
+        MakeButton("RESTOCK SUPPLIES AND SPECIAL", card, TC, new Vector2(-252, -482), new Vector2(480, 76), MenuSurface,
+            () => GameManager.I.DeveloperRestock(), 23);
+        cheatDefeat = MakeButton("DEFEAT ALL ENEMIES", card, TC, new Vector2(252, -482), new Vector2(480, 76), MenuSurface,
+            () => { GameManager.I.DeveloperDefeatEnemies(); UpdateCheatLabels(); }, 25);
+        MenuAction("BACK", card, 620, () => GameManager.I.CloseDeveloperPanel());
+        cheatsPanel.SetActive(false);
+    }
+
+    public void ShowCheats(bool on)
+    {
+        if (cheatsPanel == null) return;
+        cheatsPanel.SetActive(on);
+        if (!on) return;
+        cheatChapter = Mathf.Clamp(GameManager.Chapter - 1, 0, ChapterLabels.Length - 1);
+        UpdateCheatLabels();
+        cheatsPanel.transform.SetAsLastSibling();
+    }
+
+    void UpdateCheatLabels()
+    {
+        cheatDestination.text = Loc.T(ChapterLabels[cheatChapter]);
+        cheatHealth.text = Loc.T(GameManager.I.DeveloperGodMode ? "UNLIMITED HEALTH ON" : "UNLIMITED HEALTH OFF");
+        cheatDefeat.interactable = GameManager.I.DeveloperCanDefeatEnemies;
+    }
+
+    void BuildResults(Action restart, Action menu)
+    {
+        var backdrop = Stretch("Results", transform, new Color(0.016f, 0.023f, 0.042f, 0.84f));
+        backdrop.GetComponent<Image>().raycastTarget = true;
+        endPanel = backdrop.gameObject;
+        resultsCard = Panel("Results Card", backdrop, CC, Vector2.zero, new Vector2(1450, 720), MenuInk);
+        resultsOpacity = resultsCard.gameObject.AddComponent<CanvasGroup>();
+        Panel("Results Rule", resultsCard, TL, new Vector2(58, -351), new Vector2(1334, 1), MenuQuiet);
+
+        endTitle = Label("", resultsCard, TL, new Vector2(60, -52), new Vector2(928, 104), 70, TextAnchor.MiddleLeft, Cream, false);
+        endTitle.horizontalOverflow = HorizontalWrapMode.Wrap;
+        endTitle.resizeTextForBestFit = true;
+        endTitle.resizeTextMinSize = 40;
+        endTitle.resizeTextMaxSize = 70;
+        Label("SCORE", resultsCard, TL, new Vector2(62, -167), new Vector2(390, 34), 23, TextAnchor.MiddleLeft, MenuQuiet, false);
+        endScore = Label("", resultsCard, TL, new Vector2(60, -205), new Vector2(820, 111), 100, TextAnchor.MiddleLeft, Cream, false);
+
+        rankBadge = Rect("Rank", resultsCard, TR, new Vector2(-56, -45), new Vector2(345, 288));
+        Panel("Rank Divider", rankBadge, TL, new Vector2(-15, -24), new Vector2(1, 240), MenuQuiet);
+        Label("RANK", rankBadge, TC, new Vector2(0, -16), new Vector2(300, 48), 26, TextAnchor.MiddleCenter, MenuQuiet, false);
+        endRank = Label("", rankBadge, CC, new Vector2(0, -16), new Vector2(330, 205), 180, TextAnchor.MiddleCenter, MenuAccent, false);
+
+        resultValues = new Text[ResultLabels.Length];
+        for (int i = 0; i < resultValues.Length; i++)
+        {
+            var cell = Rect(ResultLabels[i], resultsCard, TL, new Vector2(60 + i * 224, -387), new Vector2(210, 122));
+            var label = Label(ResultLabels[i], cell, TC, new Vector2(0, -10), new Vector2(194, 35), 18, TextAnchor.MiddleCenter, MenuQuiet, false);
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 12;
+            label.resizeTextMaxSize = 18;
+            resultValues[i] = Label("", cell, BC, new Vector2(0, 18), new Vector2(195, 55), 37, TextAnchor.MiddleCenter, Cream, false);
+        }
+
+        continueButton = MakeButton("CONTINUE", resultsCard, BC, new Vector2(-400, 61), new Vector2(360, 88), MenuAccent,
+            () => GameManager.I.ContinueFromCheckpoint(), 29);
+        endRestart = MakeButton("RESTART", resultsCard, BC, new Vector2(-200, 61), new Vector2(360, 88), MenuSurface, restart, 29)
+            .GetComponent<RectTransform>();
+        endMenu = MakeButton("MAIN MENU", resultsCard, BC, new Vector2(200, 61), new Vector2(360, 88), MenuSurface, menu, 29)
+            .GetComponent<RectTransform>();
+        endPanel.SetActive(false);
+    }
+
+    void UpdateResultsMotion()
+    {
+        if (endPanel == null || !endPanel.activeSelf) return;
+        float elapsed = Time.unscaledTime - resultsOpened;
+        float slide = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / 0.25f));
+        resultsOpacity.alpha = slide;
+        resultsCard.anchoredPosition = new Vector2(0, Mathf.Lerp(-30f, 0f, slide));
+        float scoreProgress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / 0.65f));
+        endScore.text = Mathf.RoundToInt(resultScore * scoreProgress).ToString("N0");
+        float pop = Mathf.Clamp01((elapsed - 0.13f) / 0.4f);
+        rankBadge.localScale = Vector3.one * Mathf.Lerp(0.88f, 1f, pop);
+    }
+}
+
