@@ -7,22 +7,33 @@ public static class Loc
 {
     public static bool Arabic { get { return Controls.Language == 1; } }
 
+    // English text that had no Arabic yet while playing in Arabic (read by the test tools to find gaps)
+    public static readonly HashSet<string> Missing = new HashSet<string>();
+
+    // the team's table first, then the newer UI table (LocPro.cs)
+    static bool Lookup(string en, out string ar)
+    {
+        if (Ar.TryGetValue(en, out ar) || LocPro.Ar.TryGetValue(en, out ar)) return true;
+        if (Arabic && en.Length > 1 && System.Text.RegularExpressions.Regex.IsMatch(en, "[A-Za-z]{2}")) Missing.Add(en);
+        return false;
+    }
+
     public static string T(string en)
     {
         if (!Arabic || string.IsNullOrEmpty(en)) return en;
         string ar;
-        return Ar.TryGetValue(en, out ar) ? ArabicText.Shape(ar) : en;
+        return Lookup(en, out ar) ? ArabicText.Shape(ar) : en;
     }
 
     public static string F(string enFormat, params object[] args)
     {
         if (!Arabic) return string.Format(enFormat, args);
         string fmt;
-        if (!Ar.TryGetValue(enFormat, out fmt)) fmt = enFormat;
+        if (!Lookup(enFormat, out fmt)) fmt = enFormat;
         for (int i = 0; i < args.Length; i++)
         {
             var s = args[i] as string; string ar;
-            if (s != null && Ar.TryGetValue(s, out ar)) args[i] = ar;
+            if (s != null && (Ar.TryGetValue(s, out ar) || LocPro.Ar.TryGetValue(s, out ar))) args[i] = ar;
         }
         return ArabicText.Shape(string.Format(fmt, args));
     }
@@ -39,6 +50,7 @@ public static class Loc
     {
         // main menu, pause, end
         { "CHAPTER 1  -  THE OLD MARKET", "الفصل الأول  -  السوق القديم" },
+        { "PRESS ANY BUTTON", "اضغط أي زر" },
         { "START GAME", "ابدأ اللعب" },
         { "SETTINGS", "الإعدادات" },
         { "EXIT", "خروج" },

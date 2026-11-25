@@ -21,9 +21,9 @@ public partial class HUD
     int tab;
     bool capturing, capturePad; Act captureAct; float captureStart;
 
-    static readonly Color SettingsRule = new Color(0.63f, 0.47f, 0.34f, 0.58f);
-    static readonly Color Muted = new Color(1f, 1f, 1f, 0.55f);
-    static readonly Color BindColor = new Color(0.17f, 0.17f, 0.22f);
+    static readonly Color SettingsRule = UITheme.Line;
+    static readonly Color Muted = UITheme.TextDim;
+    static readonly Color BindColor = UITheme.Surface;
 
     public bool SettingsOpen { get { return settingsPanel != null && settingsPanel.activeSelf; } }
 
@@ -76,7 +76,7 @@ public partial class HUD
     {
         var rt = Rect("Row", content, TL, Vector2.zero, new Vector2(0f, height));
         index++;
-        var rule = Panel("Row Rule", rt, BL, Vector2.zero, new Vector2(0f, 1f), new Color(0.65f, 0.52f, 0.42f, 0.12f));
+        var rule = Panel("Row Rule", rt, BL, Vector2.zero, new Vector2(0f, 1f), UITheme.Line);
         rule.anchorMax = new Vector2(1f, 0f);
         var le = rt.gameObject.AddComponent<LayoutElement>(); le.preferredHeight = height; le.minHeight = height;
         if (sub == null)
@@ -94,7 +94,7 @@ public partial class HUD
         var rt = Rect("Section", content, TL, Vector2.zero, new Vector2(0f, 58f));
         var le = rt.gameObject.AddComponent<LayoutElement>(); le.preferredHeight = 58f; le.minHeight = 58f;
         Label(title, rt, new Vector2(0f, 0f), new Vector2(8f, 8f), new Vector2(600f, 36f), 22, TextAnchor.LowerLeft, Orange, false);
-        var line = Panel("Line", rt, new Vector2(0f, 0f), Vector2.zero, new Vector2(0f, 2f), new Color(0.95f, 0.58f, 0.2f, 0.45f));
+        var line = Panel("Line", rt, new Vector2(0f, 0f), Vector2.zero, new Vector2(0f, 2f), new Color(UITheme.Amber.r, UITheme.Amber.g, UITheme.Amber.b, 0.45f));
         line.anchorMax = new Vector2(1f, 0f); line.sizeDelta = new Vector2(0f, 2f);
         index = 0;
     }
@@ -141,17 +141,17 @@ public partial class HUD
 
     void BuildSettings(Sprite spPanel, Sprite spBar)
     {
-        var root = Stretch("Settings", transform, new Color(0.024f, 0.016f, 0.015f, 0.99f));
+        var root = Stretch("Settings", transform, new Color(UITheme.Navy.r, UITheme.Navy.g, UITheme.Navy.b, 0.985f));
         root.GetComponent<Image>().raycastTarget = true;
         settingsPanel = root.gameObject;
-        var lowerBand = Panel("Lower Wash", root, BC, Vector2.zero, new Vector2(0f, 60f), new Color(0.22f, 0.075f, 0.052f, 0.34f));
+        var lowerBand = Panel("Lower Wash", root, BC, Vector2.zero, new Vector2(0f, 4f), UITheme.Amber);
         lowerBand.anchorMin = BL;
         lowerBand.anchorMax = new Vector2(1f, 0f);
 
         var frame = Rect("Settings Frame", root, CC, Vector2.zero, new Vector2(1240f, 938f));
         Label("SETTINGS", frame, TL, new Vector2(8f, 0f), new Vector2(620f, 65f), 47, TextAnchor.MiddleLeft, Cream, false);
         var rail = Panel("Tab Rail", frame, TC, new Vector2(0f, -66f), new Vector2(1240f, 100f),
-            new Color(0.087f, 0.058f, 0.045f));
+            UITheme.PanelSolid);
         SettingsOutline(rail);
 
         string[] names = { "GENERAL", "KEYBOARD", "CONTROLLER", "ACHIEVEMENTS" };
@@ -175,7 +175,7 @@ public partial class HUD
         }
 
         var body = Panel("Options Frame", frame, TC, new Vector2(0f, -184f), new Vector2(1240f, 660f),
-            new Color(0.039f, 0.028f, 0.024f));
+            UITheme.Panel);
         SettingsOutline(body);
         var content = StretchRect("Options List", body, 25f, 22f, 15f, 16f);
 

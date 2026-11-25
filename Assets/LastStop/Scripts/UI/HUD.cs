@@ -8,13 +8,14 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(30)]
 public partial class HUD : MonoBehaviour
 {
-    static readonly Color Orange = new Color(0.95f, 0.58f, 0.2f);
-    static readonly Color Cream = new Color(1f, 0.93f, 0.8f);
-    static readonly Color Dark = new Color(0.07f, 0.07f, 0.1f, 0.88f);
-    static readonly Color HpGreen = new Color(0.2f, 0.88f, 0.38f);
-    static readonly Color EnergyBlue = new Color(0.3f, 0.62f, 1f);
+    // colors come from UITheme (modern, simple, warm like the market at night)
+    static readonly Color Orange = UITheme.Amber;
+    static readonly Color Cream = UITheme.Text;
+    static readonly Color Dark = UITheme.Panel;
+    static readonly Color HpGreen = UITheme.Teal;
+    static readonly Color EnergyBlue = UITheme.Energy;
 
-    Font font; GameAssets ga;
+    Font font, fontDisplay, fontBody; GameAssets ga;
     RectTransform canvasRect;
     RectTransform bossFill, bossRoot, energyFill;
     Text scoreText, comboText, comboLabel, messageText, goText, bossName, endTitle, endScore, noticeText, warnText;
@@ -88,7 +89,8 @@ public partial class HUD : MonoBehaviour
     {
         var rt = Rect("Text", parent, anchor, pos, size);
         var t = rt.gameObject.AddComponent<Text>();
-        t.font = font; t.fontSize = fontSize; t.alignment = align; t.color = color; t.text = Loc.T(text);
+        t.font = fontSize >= UITheme.DisplaySize ? (fontDisplay ?? font) : (fontBody ?? font); t.fontSize = fontSize; t.alignment = align; t.color = color; t.text = Loc.T(text);
+        if (Loc.Arabic) t.gameObject.AddComponent<RtlWrap>();   // multi-line Arabic keeps its lines in reading order
         t.fontStyle = FontStyle.Normal;
         t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
         t.raycastTarget = false;
@@ -119,8 +121,8 @@ public partial class HUD : MonoBehaviour
         b.targetGraphic = img;
         var cb = b.colors;
         cb.normalColor = color;
-        cb.highlightedColor = Color.Lerp(color, Color.white, 0.3f);
-        cb.selectedColor = Color.Lerp(color, Color.white, 0.3f);
+        cb.highlightedColor = Color.Lerp(color, Color.white, 0.12f);   // a gentle lift, the amber border does the rest
+        cb.selectedColor = Color.Lerp(color, Color.white, 0.12f);
         cb.pressedColor = color * 0.75f;
         cb.colorMultiplier = 1f; cb.fadeDuration = 0.08f;
         b.colors = cb;
@@ -139,6 +141,7 @@ public partial class HUD : MonoBehaviour
         font = ga != null && ga.uiFont != null ? ga.uiFont : null;
         if (font == null) font = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Segoe UI", "Tahoma" }, 32);
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        fontDisplay = UITheme.Display(font); fontBody = UITheme.Body(font);
 
         var canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -178,6 +181,7 @@ public partial class HUD : MonoBehaviour
         Label("SPECIAL", card, TL, new Vector2(178f, -86f), new Vector2(96f, 22f), 18, TextAnchor.MiddleLeft, EnergyBlue);
         var eBack = Panel("EnergyBack", card, TL, new Vector2(272f, -86f), new Vector2(316f, 22f), new Color(0f, 0f, 0f, 0.75f), spBar);
         energyFill = Fill(eBack, EnergyBlue, 3f);
+        eBack.gameObject.AddComponent<NoMirror>();   // the bar fills left-to-right in both languages
         energyImg = energyFill.GetComponent<Image>();
         specialText = Label("", eBack, CC, Vector2.zero, new Vector2(316f, 22f), 15, TextAnchor.MiddleCenter, Color.white);
 
@@ -194,12 +198,14 @@ public partial class HUD : MonoBehaviour
         powerKey = Label("2", k2, CC, Vector2.zero, new Vector2(44f, 22f), 14, TextAnchor.MiddleCenter, new Color(0.1f, 0.06f, 0.02f), false);
 
         // ---- score, combo, pause ----
-        var scoreBack = Panel("ScoreBack", root, TR, new Vector2(-112f, -24f), new Vector2(320f, 60f), Dark, spPanel);
-        scoreText = Label("0", scoreBack, CC, new Vector2(10f, 0f), new Vector2(300f, 60f), 34, TextAnchor.MiddleRight, Cream);
-        Label("SCORE", scoreBack, new Vector2(0f, 0.5f), new Vector2(16f, 0f), new Vector2(100f, 30f), 18, TextAnchor.MiddleLeft, Orange);
-        comboText = Label("", root, TR, new Vector2(-120f, -92f), new Vector2(300f, 80f), 72, TextAnchor.MiddleRight, new Color(1f, 0.82f, 0.25f));
-        comboLabel = Label("", root, TR, new Vector2(-122f, -168f), new Vector2(300f, 30f), 24, TextAnchor.MiddleRight, Orange);
-        var pbtn = MakeButton("", root, TR, new Vector2(-22f, -22f), new Vector2(72f, 72f), new Color(0.12f, 0.12f, 0.16f), onPause);
+        // score box: same height and top line as the pause button, with a clear gap between them
+        var scoreBack = Panel("ScoreBack", root, TR, new Vector2(-110f, -22f), new Vector2(300f, 72f), Dark, spPanel);
+        Panel("Score Accent", scoreBack, new Vector2(0f, 0.5f), new Vector2(0f, 0f), new Vector2(3f, 40f), Orange);
+        Label("SCORE", scoreBack, new Vector2(0f, 0.5f), new Vector2(20f, 0f), new Vector2(90f, 30f), 18, TextAnchor.MiddleLeft, Orange, false);
+        scoreText = Label("0", scoreBack, new Vector2(1f, 0.5f), new Vector2(-22f, 0f), new Vector2(190f, 60f), 38, TextAnchor.MiddleRight, Cream, false);
+        comboText = Label("", root, TR, new Vector2(-110f, -100f), new Vector2(300f, 80f), 72, TextAnchor.MiddleRight, new Color(1f, 0.82f, 0.25f));
+        comboLabel = Label("", root, TR, new Vector2(-112f, -176f), new Vector2(300f, 30f), 24, TextAnchor.MiddleRight, Orange);
+        var pbtn = MakeButton("", root, TR, new Vector2(-22f, -22f), new Vector2(72f, 72f), UITheme.Panel, onPause);
         Picture(ga != null ? ga.iconPause : null, pbtn.transform, CC, Vector2.zero, new Vector2(64f, 64f));
 
         // ---- boss bar ----
@@ -208,12 +214,19 @@ public partial class HUD : MonoBehaviour
         bossName = Label("MARKET BOSS", bossRoot, TL, new Vector2(80f, -8f), new Vector2(960f, 36f), 28, TextAnchor.MiddleLeft, Cream);
         var bossBack = Panel("BossBack", bossRoot, BL, new Vector2(76f, 14f), new Vector2(962f, 30f), new Color(0f, 0f, 0f, 0.75f), spBar);
         bossFill = Fill(bossBack, new Color(0.92f, 0.28f, 0.16f));
+        bossBack.gameObject.AddComponent<NoMirror>();
         bossRoot.gameObject.SetActive(false);
 
         // ---- centre messages ----
         messageText = Label("", root, CC, new Vector2(0f, 230f), new Vector2(1400f, 120f), 76, TextAnchor.MiddleCenter, Cream);
         var mo = messageText.gameObject.AddComponent<Outline>(); mo.effectColor = new Color(0f, 0f, 0f, 0.6f); mo.effectDistance = new Vector2(3f, -3f);
-        goText = Label("GO  >>", root, new Vector2(1f, 0.5f), new Vector2(-60f, 120f), new Vector2(360f, 100f), 72, TextAnchor.MiddleRight, new Color(1f, 0.85f, 0.2f));
+        goText = Label("GO  >>", root, new Vector2(1f, 0.5f), new Vector2(-60f, 120f), new Vector2(360f, 100f), 72, TextAnchor.MiddleRight, UITheme.Gold);
+        if (Loc.Arabic)
+        {
+            // the hint points the way through the level, which runs to the right: keep it right, arrow after the word
+            goText.text = ArabicText.Shape("تقدم") + "  >>";
+            goText.gameObject.AddComponent<KeepPlace>();
+        }
         goText.gameObject.SetActive(false);
         noticeBack = Panel("NoticeBack", root, BC, new Vector2(0f, 150f), new Vector2(900f, 56f), Dark, spPanel).gameObject;
         noticeText = Label("", noticeBack.transform, CC, Vector2.zero, new Vector2(880f, 56f), 26, TextAnchor.MiddleCenter, Cream);
@@ -230,12 +243,14 @@ public partial class HUD : MonoBehaviour
 
         BuildSettings(spPanel, spBar);
         BuildNav();
+        Rtl.Mirror(transform);   // Arabic: the whole layout right-to-left
         RefreshKeyBadges();
         Controls.Changed += RefreshKeyBadges;
     }
 
     void OnDestroy()
     {
+        if (fxHooked != null) { fxHooked.Damaged -= OnPlayerDamaged; fxHooked.Parried -= OnPlayerParried; }
         Controls.Changed -= RefreshKeyBadges;
         if (menuCutoutMaterial != null) Destroy(menuCutoutMaterial);
     }
@@ -279,13 +294,14 @@ public partial class HUD : MonoBehaviour
         if (bossName != null && name != null) bossName.text = Loc.T(name);
     }
 
-    public void SetScore(int s) { if (scoreText != null) scoreText.text = s.ToString("N0"); }
+    public void SetScore(int s) { SetScoreSmooth(s); }   // the number counts up smoothly (HUD.Fx.cs)
 
     public void SetCombo(int c)
     {
         if (comboText == null) return;
         comboText.text = c >= 2 ? "x" + c : "";
-        comboLabel.text = c >= 2 ? Loc.T("COMBO") : "";
+        comboLabel.text = c >= 2 ? Loc.T(ComboWord(c)) : "";
+        comboText.color = c >= 20 ? UITheme.Coral : c >= 10 ? UITheme.Gold : UITheme.Text;
         if (c >= 2) comboPop = 1f;
     }
 
@@ -298,8 +314,8 @@ public partial class HUD : MonoBehaviour
         if (endPanel == null) return;
         bool continued = canContinue && !win;
         continueButton.gameObject.SetActive(continued);
-        endRestart.anchoredPosition = new Vector2(continued ? 0f : -200f, 61f);
-        endMenu.anchoredPosition = new Vector2(continued ? 400f : 200f, 61f);
+        endRestart.anchoredPosition = new Vector2(Rtl.Dir * (continued ? 0f : -200f), 61f);
+        endMenu.anchoredPosition = new Vector2(Rtl.Dir * (continued ? 400f : 200f), 61f);
 
         rankBadge.gameObject.SetActive(!string.IsNullOrEmpty(rank));
         endRank.text = rank ?? "";
@@ -347,6 +363,9 @@ public partial class HUD : MonoBehaviour
         UpdatePlayer2();
         UpdateCoach();
         UpdateBossIntro();
+        UpdatePro();
+        UpdateFx();
+        UpdateTitle();
         if (player != null && hpSegs != null)
         {
             float frac = Mathf.Clamp01(player.health / Mathf.Max(1f, player.maxHealth));

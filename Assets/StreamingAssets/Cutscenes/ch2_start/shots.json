@@ -1,0 +1,1098 @@
+{
+  "player": {
+    "style": "panels",
+    "layout": "pages",
+    "pageColor": "#0E1116",
+    "frameColor": "#F2EFE8",
+    "pageNumbers": false,
+    "typeCharsPerSecond": 40,
+    "holdToSkipSeconds": 0.8
+  },
+  "audioFolder": "CutsceneAudio/Story",
+  "music": {
+    "clip": "CutsceneAudio/Story/MUS_CUTSCENE_TENSION",
+    "volume": 0.6,
+    "fadeIn": 2.0,
+    "fadeOut": 2.0
+  },
+  "beds": [
+    {
+      "clip": "CutsceneAudio/Story/AMB_CITY_NIGHT",
+      "fromShot": "CS4_P01",
+      "toShot": "CS4_P05",
+      "volume": 0.18,
+      "fade": 1.0
+    }
+  ],
+  "render": {
+    "width": 2560,
+    "height": 1072,
+    "overscan": 1.12,
+    "note": "render 12% bigger than the frame so the drift never shows an edge; 2560x1072 is 2.39:1"
+  },
+  "cast": {
+    "Adham": {
+      "model": "Player",
+      "height": 1.8,
+      "note": "the game's hero model"
+    },
+    "Hamid": {
+      "model": "Player2",
+      "height": 1.92,
+      "note": "player 2 in co-op"
+    },
+    "Salma": {
+      "model": "NPC:Ch07",
+      "height": 1.63,
+      "note": "no hijab model in the project; framed soft/three-quarter"
+    },
+    "Shady": {
+      "model": "NPC:Ch06",
+      "height": 1.7,
+      "note": "cap worn, slim"
+    },
+    "Fares": {
+      "model": "NPC:Ch12",
+      "height": 1.76
+    },
+    "AmFathi": {
+      "model": "NPC:Ch08",
+      "height": 1.74,
+      "note": "bearded; no older man in the project except the bosses"
+    },
+    "Grandmother": {
+      "model": "NPC:Ch21",
+      "height": 1.58
+    },
+    "Kid": {
+      "model": "NPC:Ch42",
+      "height": 1.75
+    },
+    "Shopkeeper": {
+      "model": "NPC:Ch23",
+      "height": 1.75
+    },
+    "Gamous": {
+      "model": "MarketBoss",
+      "height": 1.95,
+      "note": "the market boss model"
+    },
+    "Sabry": {
+      "model": "WorkshopBoss",
+      "height": 1.85,
+      "note": "the workshop boss model"
+    },
+    "Shaheen": {
+      "model": "FinalBoss",
+      "height": 1.9,
+      "note": "the final boss model"
+    },
+    "Guard1": {
+      "model": "NPC:Ch33",
+      "height": 1.82
+    },
+    "Guard2": {
+      "model": "NPC:Ch31",
+      "height": 1.8
+    },
+    "Clerk": {
+      "model": "NPC:Ch27",
+      "height": 1.66
+    },
+    "Boy": {
+      "model": "NPC:Ch42",
+      "height": 1.75
+    },
+    "Kid2": {
+      "model": "NPC:Ch26",
+      "height": 1.7
+    },
+    "Kid3": {
+      "model": "NPC:Ch41",
+      "height": 1.7
+    }
+  },
+  "shots": [
+    {
+      "id": "CS4_P01",
+      "file": "cs4_p01",
+      "set": "MARKET",
+      "lines": 1,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          81.6,
+          1.3,
+          23.5
+        ],
+        "lookAt": [
+          81,
+          0.8,
+          27
+        ],
+        "fov": 46
+      },
+      "lighting": "level",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Gamous": {
+          "pos": [
+            81,
+            0,
+            27
+          ],
+          "yaw": 185,
+          "anim": "SitTalk",
+          "freezeAt": 0.5,
+          "seat": "ground",
+          "seatHeight": 0.04
+        }
+      },
+      "props": [
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_01",
+          "pos": [
+            79.7,
+            0,
+            27.6
+          ],
+          "yaw": 30,
+          "height": 0.6,
+          "euler": [
+            0,
+            0,
+            28
+          ]
+        },
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_02",
+          "pos": [
+            82.5,
+            0,
+            26.5
+          ],
+          "yaw": -20,
+          "height": 0.55,
+          "euler": [
+            18,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_01",
+          "pos": [
+            82.1,
+            0,
+            28.6
+          ],
+          "yaw": 70,
+          "height": 0.6
+        },
+        {
+          "type": "model",
+          "name": "food__watermelon",
+          "pos": [
+            80.4,
+            0,
+            26.2
+          ],
+          "yaw": 0,
+          "height": 0.28
+        },
+        {
+          "type": "model",
+          "name": "food__orange",
+          "pos": [
+            81.6,
+            0,
+            26.0
+          ],
+          "yaw": 0,
+          "height": 0.1
+        },
+        {
+          "type": "model",
+          "name": "food__apple",
+          "pos": [
+            80.9,
+            0,
+            25.7
+          ],
+          "yaw": 0,
+          "height": 0.09
+        },
+        {
+          "type": "model",
+          "name": "food__orange",
+          "pos": [
+            82.9,
+            0,
+            27.4
+          ],
+          "yaw": 0,
+          "height": 0.1
+        }
+      ],
+      "closeup": {
+        "actor": "Gamous",
+        "dist": 0.9,
+        "fov": 26,
+        "yawOffset": 0
+      },
+      "sfx": [
+        {
+          "clip": "SFX_CRATE_BREAK",
+          "at": 0.1,
+          "volume": 0.6
+        }
+      ],
+      "fgActors": []
+    },
+    {
+      "id": "CS4_P02",
+      "file": "cs4_p02",
+      "set": "MARKET",
+      "lines": 1,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          81.35,
+          0.75,
+          28.6
+        ],
+        "lookAt": [
+          81,
+          1.45,
+          26.1
+        ],
+        "fov": 42
+      },
+      "lighting": "level",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Adham": {
+          "pos": [
+            81,
+            0,
+            26.1
+          ],
+          "yaw": 0,
+          "anim": "Idle",
+          "freezeAt": 0.2,
+          "headband": true
+        },
+        "Gamous": {
+          "pos": [
+            81,
+            0,
+            27.1
+          ],
+          "yaw": 185,
+          "anim": "SitTalk",
+          "freezeAt": 0.5,
+          "seat": "ground",
+          "seatHeight": 0.04
+        }
+      },
+      "props": [
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_01",
+          "pos": [
+            79.7,
+            0,
+            27.6
+          ],
+          "yaw": 30,
+          "height": 0.6,
+          "euler": [
+            0,
+            0,
+            28
+          ]
+        },
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_02",
+          "pos": [
+            82.5,
+            0,
+            26.5
+          ],
+          "yaw": -20,
+          "height": 0.55,
+          "euler": [
+            18,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_01",
+          "pos": [
+            82.1,
+            0,
+            28.6
+          ],
+          "yaw": 70,
+          "height": 0.6
+        },
+        {
+          "type": "model",
+          "name": "food__watermelon",
+          "pos": [
+            80.4,
+            0,
+            26.2
+          ],
+          "yaw": 0,
+          "height": 0.28
+        },
+        {
+          "type": "model",
+          "name": "food__orange",
+          "pos": [
+            81.6,
+            0,
+            26.0
+          ],
+          "yaw": 0,
+          "height": 0.1
+        },
+        {
+          "type": "model",
+          "name": "food__apple",
+          "pos": [
+            80.9,
+            0,
+            25.7
+          ],
+          "yaw": 0,
+          "height": 0.09
+        },
+        {
+          "type": "model",
+          "name": "food__orange",
+          "pos": [
+            82.9,
+            0,
+            27.4
+          ],
+          "yaw": 0,
+          "height": 0.1
+        }
+      ],
+      "closeup": {
+        "actor": "Adham",
+        "dist": 0.9,
+        "fov": 26,
+        "yawOffset": 0
+      },
+      "fgActors": []
+    },
+    {
+      "id": "CS4_P03",
+      "file": "cs4_p03",
+      "set": "MARKET",
+      "lines": 3,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          78.4,
+          1.3,
+          25.0
+        ],
+        "lookAt": [
+          81,
+          0.9,
+          26.8
+        ],
+        "fov": 46
+      },
+      "lighting": "level",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Gamous": {
+          "pos": [
+            81,
+            0,
+            27
+          ],
+          "yaw": 200,
+          "anim": "SitTalk",
+          "freezeAt": 0.5,
+          "seat": "ground",
+          "seatHeight": 0.04,
+          "ikRightHand": [
+            80.1,
+            1.25,
+            26.1
+          ]
+        },
+        "Adham": {
+          "pos": [
+            80.4,
+            0,
+            25.4
+          ],
+          "yaw": 40,
+          "anim": "Idle",
+          "freezeAt": 0.2,
+          "headband": true
+        }
+      },
+      "props": [
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_01",
+          "pos": [
+            79.7,
+            0,
+            27.6
+          ],
+          "yaw": 30,
+          "height": 0.6,
+          "euler": [
+            0,
+            0,
+            28
+          ]
+        },
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_02",
+          "pos": [
+            82.5,
+            0,
+            26.5
+          ],
+          "yaw": -20,
+          "height": 0.55,
+          "euler": [
+            18,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_01",
+          "pos": [
+            82.1,
+            0,
+            28.6
+          ],
+          "yaw": 70,
+          "height": 0.6
+        },
+        {
+          "type": "model",
+          "name": "food__watermelon",
+          "pos": [
+            80.4,
+            0,
+            26.2
+          ],
+          "yaw": 0,
+          "height": 0.28
+        },
+        {
+          "type": "model",
+          "name": "food__orange",
+          "pos": [
+            81.6,
+            0,
+            26.0
+          ],
+          "yaw": 0,
+          "height": 0.1
+        },
+        {
+          "type": "model",
+          "name": "food__apple",
+          "pos": [
+            80.9,
+            0,
+            25.7
+          ],
+          "yaw": 0,
+          "height": 0.09
+        },
+        {
+          "type": "model",
+          "name": "food__orange",
+          "pos": [
+            82.9,
+            0,
+            27.4
+          ],
+          "yaw": 0,
+          "height": 0.1
+        }
+      ],
+      "closeup": {
+        "actor": "Gamous",
+        "dist": 0.9,
+        "fov": 26,
+        "yawOffset": 10
+      },
+      "fgActors": []
+    },
+    {
+      "id": "CS4_P04",
+      "file": "cs4_p04",
+      "set": "MARKET",
+      "lines": 2,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          82.2,
+          1.2,
+          27.0
+        ],
+        "lookAt": [
+          84.0,
+          1.4,
+          30.6
+        ],
+        "fov": 44
+      },
+      "lighting": "level",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Gamous": {
+          "pos": [
+            82.6,
+            0,
+            29.6
+          ],
+          "yaw": 160,
+          "anim": "SitTalk",
+          "freezeAt": 0.5,
+          "seat": "ground",
+          "seatHeight": 0.04
+        }
+      },
+      "props": [
+        {
+          "type": "box",
+          "pos": [
+            84.5,
+            1.4,
+            30.85
+          ],
+          "size": [
+            2.8,
+            2.8,
+            0.1
+          ],
+          "mat": "corrugated"
+        },
+        {
+          "type": "symbol",
+          "pos": [
+            84.5,
+            1.5,
+            30.78
+          ],
+          "size": [
+            1.9,
+            1.9
+          ],
+          "color": "#1A1416"
+        },
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_01",
+          "pos": [
+            79.7,
+            0,
+            27.6
+          ],
+          "yaw": 30,
+          "height": 0.6,
+          "euler": [
+            0,
+            0,
+            28
+          ]
+        },
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_02",
+          "pos": [
+            82.5,
+            0,
+            26.5
+          ],
+          "yaw": -20,
+          "height": 0.55,
+          "euler": [
+            18,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "model",
+          "name": "ph__wooden_crate_01",
+          "pos": [
+            82.1,
+            0,
+            28.6
+          ],
+          "yaw": 70,
+          "height": 0.6
+        },
+        {
+          "type": "model",
+          "name": "food__watermelon",
+          "pos": [
+            80.4,
+            0,
+            26.2
+          ],
+          "yaw": 0,
+          "height": 0.28
+        },
+        {
+          "type": "model",
+          "name": "food__orange",
+          "pos": [
+            81.6,
+            0,
+            26.0
+          ],
+          "yaw": 0,
+          "height": 0.1
+        },
+        {
+          "type": "model",
+          "name": "food__apple",
+          "pos": [
+            80.9,
+            0,
+            25.7
+          ],
+          "yaw": 0,
+          "height": 0.09
+        },
+        {
+          "type": "model",
+          "name": "food__orange",
+          "pos": [
+            82.9,
+            0,
+            27.4
+          ],
+          "yaw": 0,
+          "height": 0.1
+        }
+      ],
+      "closeup": {
+        "actor": "Gamous",
+        "dist": 0.7,
+        "fov": 26,
+        "yawOffset": -10
+      },
+      "fgActors": []
+    },
+    {
+      "id": "CS4_P05",
+      "file": "cs4_p05",
+      "set": "MARKET",
+      "lines": 1,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          81,
+          1.0,
+          3.6
+        ],
+        "lookAt": [
+          81,
+          1.7,
+          14
+        ],
+        "fov": 50
+      },
+      "lighting": "level",
+      "look": {
+        "fill": 1.4
+      },
+      "actors": {
+        "Adham": {
+          "pos": [
+            81,
+            0,
+            8.8
+          ],
+          "yaw": 0,
+          "anim": "Run",
+          "freezeAt": 0.3,
+          "headband": true
+        }
+      },
+      "props": [
+        {
+          "type": "lamp",
+          "pos": [
+            81,
+            3.2,
+            16.5
+          ],
+          "color": "#BFD8FF",
+          "range": 14,
+          "intensity": 3.0
+        }
+      ],
+      "fgActors": []
+    }
+  ],
+  "pages": [
+    {
+      "panels": [
+        {
+          "shot": "CS4_P01",
+          "img": "cs4_p01.jpg",
+          "quad": [
+            [
+              -0.0,
+              0.4857
+            ],
+            [
+              -0.0,
+              1.0
+            ],
+            [
+              0.6451,
+              1.0
+            ],
+            [
+              0.5771,
+              0.5145
+            ]
+          ]
+        },
+        {
+          "shot": "CS4_P01",
+          "img": "cs4_p01_cu.jpg",
+          "quad": [
+            [
+              0.5878,
+              0.5151
+            ],
+            [
+              0.6557,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.5357
+            ]
+          ]
+        },
+        {
+          "shot": "CS4_P02",
+          "img": "cs4_p02.jpg",
+          "quad": [
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              0.4643
+            ],
+            [
+              0.3139,
+              0.48
+            ],
+            [
+              0.3811,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "shot": "CS4_P02",
+          "img": "cs4_p02_cu.jpg",
+          "quad": [
+            [
+              0.3916,
+              -0.0
+            ],
+            [
+              0.3243,
+              0.4806
+            ],
+            [
+              0.6509,
+              0.4969
+            ],
+            [
+              0.5813,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "shot": "CS4_P03",
+          "img": "cs4_p03.jpg",
+          "quad": [
+            [
+              0.5919,
+              -0.0
+            ],
+            [
+              0.6615,
+              0.4974
+            ],
+            [
+              1.0,
+              0.5143
+            ],
+            [
+              1.0,
+              -0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "CS4_P03",
+          "img": "cs4_p03_cu.jpg",
+          "quad": [
+            [
+              -0.0,
+              0.5595
+            ],
+            [
+              -0.0,
+              1.0
+            ],
+            [
+              0.2375,
+              1.0
+            ],
+            [
+              0.3045,
+              0.5443
+            ]
+          ]
+        },
+        {
+          "shot": "CS4_P04",
+          "img": "cs4_p04.jpg",
+          "quad": [
+            [
+              0.3151,
+              0.5437
+            ],
+            [
+              0.2481,
+              1.0
+            ],
+            [
+              0.7519,
+              1.0
+            ],
+            [
+              0.6822,
+              0.5254
+            ]
+          ]
+        },
+        {
+          "shot": "CS4_P04",
+          "img": "cs4_p04_cu.jpg",
+          "quad": [
+            [
+              0.6927,
+              0.5248
+            ],
+            [
+              0.7625,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.5095
+            ]
+          ]
+        },
+        {
+          "shot": "CS4_P05",
+          "img": "cs4_p05.jpg",
+          "quad": [
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              0.5381
+            ],
+            [
+              1.0,
+              0.4881
+            ],
+            [
+              1.0,
+              -0.0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "lightingPresets": {
+    "sunset_golden": {
+      "sunColor": "#FFB066",
+      "sunIntensity": 1.35,
+      "sunPitch": 8,
+      "sunYaw": 180,
+      "ambientSky": "#5B4A6B",
+      "ambientEquator": "#F5B65E",
+      "ambientGround": "#2A2230",
+      "fog": "#E8A878",
+      "fogDensity": 0.006,
+      "background": "gradient #F5B65E → #5B4A6B"
+    },
+    "late_golden": {
+      "sunColor": "#FFA35C",
+      "sunIntensity": 1.15,
+      "sunPitch": 5,
+      "sunYaw": 250,
+      "ambientSky": "#55607F",
+      "ambientEquator": "#E0A070",
+      "ambientGround": "#2A2420",
+      "practicalsOn": false
+    },
+    "golden_indoor": {
+      "sunColor": "#FFC27A",
+      "sunIntensity": 0.9,
+      "sunPitch": 12,
+      "sunYaw": 260,
+      "ambientSky": "#4A4A5A",
+      "ambientEquator": "#C08060",
+      "ambientGround": "#201A18",
+      "extraLamp": {
+        "pos": [
+          2.2,
+          2.4,
+          5.0
+        ],
+        "color": "#FFD9A0",
+        "range": 3.5,
+        "intensity": 1.6
+      }
+    },
+    "dusk": {
+      "sunColor": "#E88A4A",
+      "sunIntensity": 0.55,
+      "sunPitch": 1,
+      "sunYaw": 255,
+      "ambientSky": "#3A4A6B",
+      "ambientEquator": "#7A6070",
+      "ambientGround": "#1C1C26",
+      "practicalsOn": false
+    },
+    "blue_hour": {
+      "sunIntensity": 0.0,
+      "ambientSky": "#24314A",
+      "ambientEquator": "#3A3A50",
+      "ambientGround": "#14141C",
+      "practicalsOn": true
+    },
+    "fight_night": {
+      "note": "the training level's own night lighting, unchanged",
+      "ringSpot": {
+        "pos": [
+          65,
+          6.5,
+          0
+        ],
+        "color": "#FFE6BF",
+        "angle": 70,
+        "intensity": 3.0
+      },
+      "practicalsOn": true
+    },
+    "tungsten_room": {
+      "sunIntensity": 0.0,
+      "ambientSky": "#3A2E28",
+      "ambientEquator": "#5A4030",
+      "ambientGround": "#1A1410",
+      "fog": "#1A1410",
+      "practicalsOn": false
+    },
+    "night_room": {
+      "sunIntensity": 0.0,
+      "ambientSky": "#26304A",
+      "ambientEquator": "#2E2E3C",
+      "ambientGround": "#101014",
+      "fog": "#0E1018",
+      "practicalsOn": false
+    },
+    "dawn": {
+      "sunColor": "#FF9E7A",
+      "sunIntensity": 0.9,
+      "sunPitch": 5,
+      "sunYaw": 180,
+      "ambientSky": "#6A6E94",
+      "ambientEquator": "#D99A84",
+      "ambientGround": "#2A2028",
+      "fog": "#E3A88E",
+      "practicalsOn": false
+    },
+    "morning": {
+      "sunColor": "#FFE2B8",
+      "sunIntensity": 1.15,
+      "sunPitch": 28,
+      "sunYaw": 40,
+      "ambientSky": "#9BB3D6",
+      "ambientEquator": "#C9B49A",
+      "ambientGround": "#4A4038",
+      "fog": "#C9D6E6",
+      "practicalsOn": false
+    },
+    "day_office": {
+      "sunIntensity": 0.0,
+      "ambientSky": "#B8C4D8",
+      "ambientEquator": "#C8B8A0",
+      "ambientGround": "#4A443C",
+      "fog": "#C9D6E6",
+      "practicalsOn": false
+    }
+  }
+}

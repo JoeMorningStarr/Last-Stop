@@ -244,7 +244,7 @@ public partial class GameManager : MonoBehaviour
         }
         else
         {
-            phase = Phase.Menu; cam.menuMode = true; hud.ShowMenu(true);
+            phase = Phase.Menu; cam.menuMode = true; hud.ShowTitleThenMenu();
             if (HUD.ReopenSettingsAfterLoad) { HUD.ReopenSettingsAfterLoad = false; hud.OpenSettings(); }
         }
     }
@@ -385,15 +385,16 @@ public partial class GameManager : MonoBehaviour
         hud.ShowMenu(false);
         if (Chapter == 0)
         {
-            hud.Message("CHAPTER 0  -  TRAINING", 2.5f);
             if (training != null) training.Begin();
         }
         else
         {
-            hud.Message(Chapter == 2 ? "CHAPTER 2  -  THE WORKSHOP" : Chapter == 3 ? "CHAPTER 3  -  THE STATION" : "CHAPTER 1  -  THE OLD MARKET", 2.5f);
             hud.ShowGo(true);
         }
-        if (!skipIntro) PlayOnce("ch" + Chapter + "_start", null);
+        // the chapter card comes after the story intro (straight away when there is none)
+        int card = Chapter;
+        if (!skipIntro) PlayOnce("ch" + Chapter + "_start", () => { if (hud != null) hud.ShowChapterCard(card); });
+        else hud.ShowChapterCard(card);
         skipIntro = false;
     }
 
@@ -413,7 +414,7 @@ public partial class GameManager : MonoBehaviour
     {
         Chapter = 0; skipMenu = true;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        LoadingScreen.Load(SceneManager.GetActiveScene().name);
     }
 
     public void StartChapter(int chapter)
@@ -424,7 +425,7 @@ public partial class GameManager : MonoBehaviour
         skipMenu = true;
         Checkpoint.Restoring = false;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(scenes[chapter - 1]);
+        LoadingScreen.Load(scenes[chapter - 1]);
     }
 
     // End of training.
@@ -438,7 +439,7 @@ public partial class GameManager : MonoBehaviour
         Chapter = 1; skipMenu = true;
         Checkpoint.Clear();
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        LoadingScreen.Load(SceneManager.GetActiveScene().name);
     }
 
     public void SetFightMusic(bool on) { if (amb != null) amb.SetFight(on); }
@@ -463,7 +464,7 @@ public partial class GameManager : MonoBehaviour
         Chapter = 1;
         skipMenu = false;
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Market");
+        LoadingScreen.Load("Market");
     }
 
     public bool CanContinue { get { return Checkpoint.Saved && phase == Phase.Lost; } }
@@ -475,7 +476,7 @@ public partial class GameManager : MonoBehaviour
         Checkpoint.Restoring = true;
         skipMenu = true;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        LoadingScreen.Load(SceneManager.GetActiveScene().name);
     }
 
     void PlaceCheckpoint(Checkpoint cp)
@@ -529,7 +530,7 @@ public partial class GameManager : MonoBehaviour
     {
         skipMenu = true;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        LoadingScreen.Load(SceneManager.GetActiveScene().name);
     }
 
     // ---------------- loop ----------------
@@ -635,6 +636,7 @@ public partial class GameManager : MonoBehaviour
         foreach (var g in s.gates) g.go.SetActive(true);
         hud.ShowGo(false);
         hud.Message(s.title, 2f);
+        hud.SetArea(s.title);
         if (amb != null) amb.SetFight(true);
         SpawnWave(s);
         // after the first fight, things start falling from above while you fight

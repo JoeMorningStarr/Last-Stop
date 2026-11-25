@@ -17,6 +17,8 @@ public class Cutscene : MonoBehaviour
 {
     // switched off for now: every cutscene is skipped (set to true to bring them back)
     public static bool Enabled = false;
+    // cutscenes already rebuilt to the approved story play even while the rest stay off
+    static readonly System.Collections.Generic.HashSet<string> Ready = new System.Collections.Generic.HashSet<string> { "ch0_start", "ch1_start", "ch2_start", "ch3_start", "ch3_end" };   // each chapter opens with its story scene
     public static bool Playing { get; private set; }
     public static void ResetState() { Playing = false; }
     void OnDestroy() { if (!finished) { Playing = false; if (rt != null) rt.Release(); } }
@@ -42,7 +44,15 @@ public class Cutscene : MonoBehaviour
 
     public static void Play(string name, System.Action onDone)
     {
-        if (!Enabled || string.IsNullOrEmpty(name) || !Exists(name) || Playing) { if (onDone != null) onDone(); return; }
+        if (CutsceneStudio.Active) { if (onDone != null) onDone(); return; }   // the panel studio is rendering
+        if ((!Enabled && !Ready.Contains(name ?? "")) || string.IsNullOrEmpty(name) || !Exists(name) || Playing) { if (onDone != null) onDone(); return; }
+        if (StoryPages.Has(StorySlides.FolderFor(name)))
+        {
+            // the colour-manga story pages (CS1 intro)
+            Playing = true;
+            StoryPages.Play(StorySlides.FolderFor(name), () => { Playing = false; if (onDone != null) onDone(); });
+            return;
+        }
         if (!File.Exists(PathFor(name)))
         {
             // no video: the picture-and-text version (StorySlides)

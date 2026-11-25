@@ -8,20 +8,66 @@ using UnityEngine.UI;
 public partial class HUD
 {
     RectTransform navFrame;
-    GameObject lastScreen;
+    readonly System.Collections.Generic.List<Image> navEdges = new System.Collections.Generic.List<Image>();
+    GameObject lastScreen, navFrameTarget;
+    Image selRim; Text selLabel;
     float navRepeat; Vector2 navPrevDir;
+
+    // Rounded buttons get a solid amber rim in their own shape, drawn just behind them;
+    // menu rows turn their text amber. Mouse, keyboard and controller all share this one look.
+    void MarkSelected(GameObject sel)
+    {
+        Image rim = null; Text label = null;
+        if (sel != null && sel.name == "Button")
+        {
+            var g = sel.GetComponent<Image>();
+            var btnRt = sel.transform as RectTransform;
+            var t = sel.transform.parent.Find("SelRim:" + sel.GetInstanceID());
+            if (t == null && g != null)
+            {
+                var r = Rect("SelRim:" + sel.GetInstanceID(), sel.transform.parent, btnRt.anchorMin, btnRt.anchoredPosition, btnRt.sizeDelta + new Vector2(7f, 7f));
+                r.anchorMax = btnRt.anchorMax; r.pivot = btnRt.pivot;
+                r.anchoredPosition = btnRt.anchoredPosition + new Vector2((btnRt.pivot.x - 0.5f) * 7f, (btnRt.pivot.y - 0.5f) * 7f);
+                var img = r.gameObject.AddComponent<Image>();
+                img.sprite = g.sprite; img.type = g.type; img.raycastTarget = false;
+                r.SetSiblingIndex(sel.transform.GetSiblingIndex());   // behind the button
+                t = r;
+            }
+            if (t != null) rim = t.GetComponent<Image>();
+        }
+        if (sel != null && sel.name == "MenuChoice") label = sel.GetComponentInChildren<Text>();
+        if (selRim != null && selRim != rim) selRim.gameObject.SetActive(false);
+        bool mainRow = selLabel != null && menuPanel != null && selLabel.transform.IsChildOf(menuPanel.transform);
+        if (selLabel != null && selLabel != label && !mainRow) selLabel.color = UITheme.Text;
+        selRim = rim; selLabel = label;
+        float glow = 0.8f + 0.2f * Mathf.Sin(Time.unscaledTime * 4f);
+        if (selRim != null) { selRim.gameObject.SetActive(true); var c = UITheme.Amber; c.a = glow; selRim.color = c; }
+        if (selLabel != null && menuPanel != null && !selLabel.transform.IsChildOf(menuPanel.transform)) selLabel.color = UITheme.Amber;
+    }
 
     void BuildNav()
     {
         var es = EventSystem.current != null ? EventSystem.current : FindObjectOfType<EventSystem>();
         if (es != null) es.sendNavigationEvents = false;
-        navFrame = Panel("SelectionFrame", transform, CC, Vector2.zero, new Vector2(100f, 50f), Orange, ga != null ? ga.spSlot : null);
+        // a thin amber outline that never covers the button it frames (modern, simple)
+        navFrame = Rect("SelectionFrame", transform, CC, Vector2.zero, new Vector2(100f, 50f));
+        Vector2[] mins = { new Vector2(0f, 1f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(1f, 0f) };
+        Vector2[] maxs = { new Vector2(1f, 1f), new Vector2(1f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f) };
+        for (int i = 0; i < 4; i++)
+        {
+            var edge = Panel("Edge", navFrame, CC, Vector2.zero, Vector2.zero, UITheme.Amber);
+            edge.anchorMin = mins[i]; edge.anchorMax = maxs[i]; edge.pivot = new Vector2(0.5f, 0.5f);
+            edge.sizeDelta = i < 2 ? new Vector2(0f, 2f) : new Vector2(2f, 0f);
+            var img = edge.GetComponent<Image>(); img.raycastTarget = false; navEdges.Add(img);
+        }
         navFrame.gameObject.SetActive(false);
     }
 
     // The menu screen currently on top, or null during play.
     GameObject ActiveScreen()
     {
+        if (howToPanel != null && howToPanel.activeSelf) return howToPanel;
+        if (creditsPanel != null && creditsPanel.activeSelf) return creditsPanel;
         if (cheatsPanel != null && cheatsPanel.activeSelf) return cheatsPanel;
         if (settingsPanel != null && settingsPanel.activeSelf) return capturing ? null : settingsPanel;
         if (chaptersPanel != null && chaptersPanel.activeSelf) return chaptersPanel;
@@ -49,6 +95,7 @@ public partial class HUD
         if (es == null || screen == null)
         {
             if (navFrame != null) navFrame.gameObject.SetActive(false);
+            MarkSelected(null);
             lastScreen = screen;
             return;
         }
@@ -56,6 +103,9 @@ public partial class HUD
         // pick a starting button when a screen opens or the selection got lost
         GameObject sel = es.currentSelectedGameObject;
         bool selValid = sel != null && sel.activeInHierarchy && sel.transform.IsChildOf(screen.transform);
+        if (screen != lastScreen)
+            foreach (var s in screen.GetComponentsInChildren<Selectable>(true))
+                if (s.GetComponent<HoverSelect>() == null) s.gameObject.AddComponent<HoverSelect>();
         if (screen != lastScreen || !selValid)
         {
             var first = FirstSelectable(screen);
@@ -98,10 +148,12 @@ public partial class HUD
         bool confirm = Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || PadConfirm();
         if (confirm && sel != null && selValid)
             ExecuteEvents.Execute(sel, new BaseEventData(es), ExecuteEvents.submitHandler);
-        bool subMenu = screen == cheatsPanel || screen == chaptersPanel;
+        bool subMenu = screen == cheatsPanel || screen == chaptersPanel || screen == howToPanel || screen == creditsPanel;
         if (PadCancel() || (subMenu && Input.GetKeyDown(KeyCode.Escape)))
         {
-            if (screen == settingsPanel) { Sfx.Play(Sfx.Kind.Back); CloseSettings(); }
+            if (screen == howToPanel) { Sfx.Play(Sfx.Kind.Back); ShowHowTo(false); }
+            else if (screen == creditsPanel) { Sfx.Play(Sfx.Kind.Back); ShowCredits(false); }
+            else if (screen == settingsPanel) { Sfx.Play(Sfx.Kind.Back); CloseSettings(); }
             else if (screen == cheatsPanel) { Sfx.Play(Sfx.Kind.Back); GameManager.I.CloseDeveloperPanel(); }
             else if (screen == chaptersPanel) { Sfx.Play(Sfx.Kind.Back); ShowChapters(false); }
             else if (screen == pausePanel && onPauseCb != null) { Sfx.Play(Sfx.Kind.Back); onPauseCb(); }
@@ -118,7 +170,10 @@ public partial class HUD
         if (navFrame != null)
         {
             bool show = sel != null && sel.activeInHierarchy && sel.transform.IsChildOf(screen.transform);
+            MarkSelected(show ? sel : null);
+            if (show && sel.name == "Button") show = false;   // its own rounded border replaces the frame
             navFrame.gameObject.SetActive(show);
+            if (!show) navFrameTarget = null;
             if (show)
             {
                 var rt = sel.GetComponent<RectTransform>();
@@ -127,14 +182,19 @@ public partial class HUD
                 Vector2 a, b;
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, corners[0], null, out a);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, corners[2], null, out b);
-                float pulse = 6f + 2f * Mathf.Sin(Time.unscaledTime * 6f);
-                navFrame.anchoredPosition = (a + b) * 0.5f;
-                navFrame.sizeDelta = new Vector2(Mathf.Abs(b.x - a.x) + pulse * 2f, Mathf.Abs(b.y - a.y) + pulse * 2f);
-                if (sel.name == "MenuChoice")
-                {
-                    navFrame.anchoredPosition = new Vector2(a.x + 10f, (a.y + b.y) * 0.5f);
-                    navFrame.sizeDelta = new Vector2(5f, Mathf.Abs(b.y - a.y) * 0.64f);
-                }
+                // a steady outline 5 px outside the button; menu rows get a slim bar on the left instead
+                Vector2 pos = (a + b) * 0.5f;
+                Vector2 size = new Vector2(Mathf.Abs(b.x - a.x) + 10f, Mathf.Abs(b.y - a.y) + 10f);
+                bool bar = sel.name == "MenuChoice";
+                if (bar) { pos = new Vector2(Rtl.On ? b.x - 10f : a.x + 10f, (a.y + b.y) * 0.5f); size = new Vector2(4f, Mathf.Abs(b.y - a.y) * 0.6f); }
+                bool jump = navFrameTarget == null || !navFrame.gameObject.activeSelf || (navFrameTarget.name == "MenuChoice") != bar;
+                navFrameTarget = sel;
+                float k = jump ? 1f : 1f - Mathf.Exp(-Time.unscaledDeltaTime * 18f);
+                navFrame.anchoredPosition = Vector2.Lerp(navFrame.anchoredPosition, pos, k);
+                navFrame.sizeDelta = Vector2.Lerp(navFrame.sizeDelta, size, k);
+                // the border breathes in brightness, not in size, so it never wobbles over the text
+                float glow = 0.7f + 0.3f * Mathf.Sin(Time.unscaledTime * 4f);
+                foreach (var e in navEdges) { var c = UITheme.Amber; c.a = glow; e.color = c; }
                 navFrame.SetAsLastSibling();
             }
         }

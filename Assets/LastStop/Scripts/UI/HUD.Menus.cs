@@ -4,10 +4,10 @@ using UnityEngine.UI;
 
 public partial class HUD
 {
-    static readonly Color MenuInk = new Color(0.075f, 0.061f, 0.052f, 0.97f);
-    static readonly Color MenuSurface = new Color(0.20f, 0.15f, 0.11f);
-    static readonly Color MenuAccent = new Color(0.93f, 0.64f, 0.33f);
-    static readonly Color MenuQuiet = new Color(0.71f, 0.65f, 0.57f);
+    static readonly Color MenuInk = UITheme.PanelSolid;
+    static readonly Color MenuSurface = UITheme.Surface;
+    static readonly Color MenuAccent = UITheme.Amber;
+    static readonly Color MenuQuiet = UITheme.TextDim;
     static readonly string[] ChapterLabels = { "THE MARKET", "THE WORKSHOP", "THE STATION" };
     static readonly string[] ResultLabels = { "TIME", "ENEMIES DEFEATED", "BEST COMBO", "DAMAGE TAKEN", "PARRIES", "SECRETS" };
 
@@ -27,12 +27,14 @@ public partial class HUD
         pausePanel = pauseShade.gameObject;
         var pauseCard = MenuCard(pauseShade, "PAUSED", new Vector2(570, 620));
         SettingsOutline(pauseCard);
+        pauseCard.sizeDelta = new Vector2(570, 700);
         MenuAction("RESUME", pauseCard, 150, pause, true);
-        MenuAction("SETTINGS", pauseCard, 238, OpenSettings);
-        MenuAction("RESTART STAGE", pauseCard, 326, restart);
-        MenuAction("MAIN MENU", pauseCard, 414, menu);
+        MenuAction("HOW TO PLAY", pauseCard, 230, () => ShowHowTo(true));
+        MenuAction("SETTINGS", pauseCard, 310, OpenSettings);
+        MenuAction("RESTART STAGE", pauseCard, 390, restart);
+        MenuAction("MAIN MENU", pauseCard, 470, menu);
         if (GameManager.I != null && GameManager.I.DeveloperToolsAvailable)
-            MenuAction("CHEATS", pauseCard, 502, () => GameManager.I.OpenDeveloperPanel());
+            MenuAction("CHEATS", pauseCard, 550, () => GameManager.I.OpenDeveloperPanel());
         pausePanel.SetActive(false);
 
         var main = Stretch("Main Menu", transform, new Color(0.041f, 0.036f, 0.035f, 0.80f));
@@ -52,15 +54,16 @@ public partial class HUD
         if (ga != null && ga.menuHero != null)
             Picture(ga.menuHero, composition, BC, new Vector2(245, 0), new Vector2(405, 860));
 
-        Panel("Title Rule", composition, TL, new Vector2(28, -108), new Vector2(124, 3), MenuAccent);
-        if (Loc.Arabic && ga != null && ga.titleArabic != null)
-            Picture(ga.titleArabic, composition, TL, new Vector2(26, -137), new Vector2(510, 126));
-        else
-            Label("LAST STOP", composition, TL, new Vector2(23, -126), new Vector2(645, 140), 112, TextAnchor.MiddleLeft, Cream);
-        FlatChoice("START GAME", composition, TL, new Vector2(24, -326), new Vector2(500, 74), start, 42);
-        FlatChoice("CHAPTER SELECT", composition, TL, new Vector2(24, -410), new Vector2(500, 74), () => ShowChapters(true), 37);
-        FlatChoice("SETTINGS", composition, TL, new Vector2(24, -494), new Vector2(500, 74), OpenSettings, 37);
-        FlatChoice("EXIT", composition, TL, new Vector2(24, -578), new Vector2(500, 74), exit, 37);
+        Label("LAST STOP", composition, TL, new Vector2(23, -96), new Vector2(645, 140), 132, TextAnchor.MiddleLeft, Cream);   // «آخر محطة» in Arabic
+        Label("A BOXER FROM THE OLD NEIGHBOURHOOD", composition, TL, new Vector2(28, -238), new Vector2(640, 34), 24, TextAnchor.MiddleLeft, MenuQuiet, false);
+        string[] items = { "START GAME", "CHAPTER SELECT", "HOW TO PLAY", "SETTINGS", "CREDITS", "EXIT" };
+        Action[] acts = { start, () => ShowChapters(true), () => ShowHowTo(true), OpenSettings, () => ShowCredits(true), exit };
+        for (int i = 0; i < items.Length; i++)
+            FlatChoice(items[i], composition, TL, new Vector2(24, -300 - i * 70), new Vector2(500, 66), acts[i], i == 0 ? 40 : 34);
+        // footer: how to navigate, and the build
+        Panel("Footer Rule", main, BL, new Vector2(0f, 64f), new Vector2(0f, 1f), UITheme.Line).anchorMax = new Vector2(1f, 0f);
+        Label("Arrows / D-pad / stick to choose      Enter / Cross to select", main, BL, new Vector2(60f, 18f), new Vector2(1200f, 30f), 20, TextAnchor.MiddleLeft, MenuQuiet, false);
+        Label("v" + Application.version, main, new Vector2(1f, 0f), new Vector2(-60f, 18f), new Vector2(300f, 30f), 20, TextAnchor.MiddleRight, MenuQuiet, false);
         menuPanel.SetActive(false);
 
         var select = Stretch("Chapter Select", transform, new Color(0.023f, 0.03f, 0.05f, 0.94f));
@@ -103,9 +106,10 @@ public partial class HUD
         button.targetGraphic = image;
         var colors = button.colors;
         colors.normalColor = Color.clear;
-        colors.highlightedColor = new Color(0.84f, 0.52f, 0.27f, 0.10f);
-        colors.selectedColor = new Color(0.84f, 0.52f, 0.27f, 0.17f);
-        colors.pressedColor = new Color(0.84f, 0.52f, 0.27f, 0.28f);
+        colors.highlightedColor = new Color(UITheme.Amber.r, UITheme.Amber.g, UITheme.Amber.b, 0.16f);   // hover = selected: one look
+        colors.fadeDuration = 0.08f;
+        colors.selectedColor = new Color(UITheme.Amber.r, UITheme.Amber.g, UITheme.Amber.b, 0.16f);
+        colors.pressedColor = new Color(UITheme.Amber.r, UITheme.Amber.g, UITheme.Amber.b, 0.28f);
         colors.disabledColor = Color.clear;
         button.colors = colors;
         Label(caption, row, new Vector2(0f, 0.5f), new Vector2(30, 0), new Vector2(size.x - 46, size.y),
@@ -156,6 +160,7 @@ public partial class HUD
             () => { GameManager.I.DeveloperDefeatEnemies(); UpdateCheatLabels(); }, 25);
         MenuAction("BACK", card, 620, () => GameManager.I.CloseDeveloperPanel());
         cheatsPanel.SetActive(false);
+        Rtl.Mirror(shade);   // Arabic: right-to-left
     }
 
     public void ShowCheats(bool on)

@@ -13,7 +13,10 @@ public partial class GameManager
     bool devPanel;
     bool devSkippingIntro, devTestRun;
     public bool DeveloperTestRun => devTestRun || DeveloperGodMode;
-    public bool DeveloperToolsAvailable => Application.isEditor || Debug.isDebugBuild;
+    // The cheat / test panel (type "cheat" in play, or CHEATS in Pause and Settings) is on in every build,
+    // so the team can test any chapter from a normal build. Set this to false for a public release.
+    public const bool DeveloperToolsInRelease = true;
+    public bool DeveloperToolsAvailable => Application.isEditor || Debug.isDebugBuild || DeveloperToolsInRelease;
 
     bool UpdateDeveloperPanel()
     {

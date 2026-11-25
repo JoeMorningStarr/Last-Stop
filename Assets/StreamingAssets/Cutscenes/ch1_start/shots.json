@@ -1,0 +1,1220 @@
+{
+  "player": {
+    "style": "panels",
+    "layout": "pages",
+    "pageColor": "#0E1116",
+    "frameColor": "#F2EFE8",
+    "pageNumbers": false,
+    "typeCharsPerSecond": 40,
+    "holdToSkipSeconds": 0.8
+  },
+  "audioFolder": "CutsceneAudio/Story",
+  "music": {
+    "clip": "CutsceneAudio/Story/MUS_CUTSCENE_TENSION",
+    "volume": 0.6,
+    "fadeIn": 2.0,
+    "fadeOut": 2.0
+  },
+  "beds": [
+    {
+      "clip": "CutsceneAudio/CS1/AMB_MURMUR",
+      "fromShot": "CS3_P05",
+      "toShot": "CS3_P06",
+      "volume": 0.08,
+      "fade": 1.0
+    }
+  ],
+  "render": {
+    "width": 2560,
+    "height": 1072,
+    "overscan": 1.12,
+    "note": "render 12% bigger than the frame so the drift never shows an edge; 2560x1072 is 2.39:1"
+  },
+  "cast": {
+    "Adham": {
+      "model": "Player",
+      "height": 1.8,
+      "note": "the game's hero model"
+    },
+    "Hamid": {
+      "model": "Player2",
+      "height": 1.92,
+      "note": "player 2 in co-op"
+    },
+    "Salma": {
+      "model": "NPC:Ch07",
+      "height": 1.63,
+      "note": "no hijab model in the project; framed soft/three-quarter"
+    },
+    "Shady": {
+      "model": "NPC:Ch06",
+      "height": 1.7,
+      "note": "cap worn, slim"
+    },
+    "Fares": {
+      "model": "NPC:Ch12",
+      "height": 1.76
+    },
+    "AmFathi": {
+      "model": "NPC:Ch08",
+      "height": 1.74,
+      "note": "bearded; no older man in the project except the bosses"
+    },
+    "Grandmother": {
+      "model": "NPC:Ch21",
+      "height": 1.58
+    },
+    "Kid": {
+      "model": "NPC:Ch42",
+      "height": 1.75
+    },
+    "Shopkeeper": {
+      "model": "NPC:Ch23",
+      "height": 1.75
+    },
+    "Gamous": {
+      "model": "MarketBoss",
+      "height": 1.95,
+      "note": "the market boss model"
+    },
+    "Sabry": {
+      "model": "WorkshopBoss",
+      "height": 1.85,
+      "note": "the workshop boss model"
+    },
+    "Shaheen": {
+      "model": "FinalBoss",
+      "height": 1.9,
+      "note": "the final boss model"
+    },
+    "Guard1": {
+      "model": "NPC:Ch33",
+      "height": 1.82
+    },
+    "Guard2": {
+      "model": "NPC:Ch31",
+      "height": 1.8
+    },
+    "Clerk": {
+      "model": "NPC:Ch27",
+      "height": 1.66
+    },
+    "Boy": {
+      "model": "NPC:Ch42",
+      "height": 1.75
+    },
+    "Kid2": {
+      "model": "NPC:Ch26",
+      "height": 1.7
+    },
+    "Kid3": {
+      "model": "NPC:Ch41",
+      "height": 1.7
+    }
+  },
+  "shots": [
+    {
+      "id": "CS3_P01",
+      "file": "cs3_p01",
+      "set": "GYM",
+      "lines": 1,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          61.2,
+          1.7,
+          -3.6
+        ],
+        "lookAt": [
+          65.3,
+          1.5,
+          0.3
+        ],
+        "fov": 44
+      },
+      "lighting": "fight_night",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Adham": {
+          "pos": [
+            65,
+            0,
+            0
+          ],
+          "yaw": 200,
+          "anim": "Cheer",
+          "freezeAt": 0.3,
+          "headband": true
+        },
+        "AmFathi": {
+          "pos": [
+            66.0,
+            0,
+            0.4
+          ],
+          "yaw": 205,
+          "anim": "Cheer",
+          "freezeAt": 0.55
+        }
+      },
+      "extras": [
+        {
+          "role": "crowd",
+          "count": 7,
+          "anim": "Cheer",
+          "area": [
+            55.5,
+            -4.5,
+            59.4,
+            4.5
+          ]
+        },
+        {
+          "role": "crowd",
+          "count": 6,
+          "anim": "Cheer",
+          "area": [
+            70.6,
+            -4.5,
+            75,
+            4.5
+          ]
+        }
+      ],
+      "closeup": {
+        "actor": "Adham",
+        "dist": 0.9,
+        "fov": 26,
+        "yawOffset": 15
+      },
+      "sfx": [
+        {
+          "clip": "AMB_CROWD_CHEER",
+          "at": 0.0,
+          "volume": 0.35
+        }
+      ],
+      "musicDuck": {
+        "to": 0.0,
+        "time": 0.4
+      },
+      "fgActors": []
+    },
+    {
+      "id": "CS3_P02",
+      "file": "cs3_p02",
+      "set": "GYM",
+      "lines": 2,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          319.2,
+          1.5,
+          -0.1
+        ],
+        "lookAt": [
+          320.6,
+          1.3,
+          3.6
+        ],
+        "fov": 50
+      },
+      "lighting": "night_room",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Salma": {
+          "pos": [
+            321.1,
+            0,
+            4.0
+          ],
+          "yaw": 180,
+          "anim": "TalkA",
+          "freezeAt": 0.05
+        }
+      },
+      "props": [
+        {
+          "type": "room",
+          "pos": [
+            320.0,
+            0,
+            2
+          ],
+          "size": [
+            5,
+            3,
+            4.5
+          ],
+          "wall": "wall",
+          "floor": "floor",
+          "door": {
+            "x": 1.1,
+            "w": 1.1,
+            "h": 2.25,
+            "inside": "glow_trainwin",
+            "broken": true
+          },
+          "window": {
+            "x": -1.4,
+            "y": 1.7,
+            "w": 1.0,
+            "h": 0.9
+          }
+        },
+        {
+          "type": "box",
+          "pos": [
+            319.4,
+            0.76,
+            2.9
+          ],
+          "size": [
+            1.6,
+            0.06,
+            0.8
+          ],
+          "mat": "wood"
+        },
+        {
+          "type": "box",
+          "pos": [
+            319.4,
+            0.37,
+            2.9
+          ],
+          "size": [
+            1.5,
+            0.74,
+            0.7
+          ],
+          "mat": "wood"
+        },
+        {
+          "type": "box",
+          "pos": [
+            319.5,
+            0.795,
+            2.9
+          ],
+          "size": [
+            0.46,
+            0.006,
+            0.32
+          ],
+          "mat": "tiles_white"
+        },
+        {
+          "type": "lamp",
+          "pos": [
+            319.6,
+            2.7,
+            2.2
+          ],
+          "color": "#FFD6A0",
+          "range": 7,
+          "intensity": 1.6
+        }
+      ],
+      "closeup": {
+        "actor": "Salma",
+        "dist": 0.9,
+        "fov": 26,
+        "yawOffset": 0
+      },
+      "sfx": [
+        {
+          "clip": "SFX_DOOR_OPEN",
+          "at": 0.2,
+          "volume": 0.7
+        }
+      ],
+      "fgActors": []
+    },
+    {
+      "id": "CS3_P03",
+      "file": "cs3_p03",
+      "set": "GYM",
+      "lines": 2,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          319.6,
+          1.45,
+          0.4
+        ],
+        "lookAt": [
+          320.8,
+          1.4,
+          3.6
+        ],
+        "fov": 46
+      },
+      "lighting": "night_room",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Shady": {
+          "pos": [
+            321.1,
+            0,
+            3.85
+          ],
+          "yaw": 185,
+          "anim": "TalkB",
+          "freezeAt": 0.3,
+          "ikRightHand": [
+            321.5,
+            1.55,
+            4.7
+          ]
+        },
+        "Salma": {
+          "pos": [
+            320.1,
+            0,
+            2.5
+          ],
+          "yaw": 35,
+          "anim": "TalkA",
+          "freezeAt": 0.2
+        }
+      },
+      "props": [
+        {
+          "type": "room",
+          "pos": [
+            320.0,
+            0,
+            2
+          ],
+          "size": [
+            5,
+            3,
+            4.5
+          ],
+          "wall": "wall",
+          "floor": "floor",
+          "door": {
+            "x": 1.1,
+            "w": 1.1,
+            "h": 2.25,
+            "inside": "glow_trainwin",
+            "broken": true
+          },
+          "window": {
+            "x": -1.4,
+            "y": 1.7,
+            "w": 1.0,
+            "h": 0.9
+          }
+        },
+        {
+          "type": "box",
+          "pos": [
+            319.4,
+            0.76,
+            2.9
+          ],
+          "size": [
+            1.6,
+            0.06,
+            0.8
+          ],
+          "mat": "wood"
+        },
+        {
+          "type": "box",
+          "pos": [
+            319.4,
+            0.37,
+            2.9
+          ],
+          "size": [
+            1.5,
+            0.74,
+            0.7
+          ],
+          "mat": "wood"
+        },
+        {
+          "type": "box",
+          "pos": [
+            319.5,
+            0.795,
+            2.9
+          ],
+          "size": [
+            0.46,
+            0.006,
+            0.32
+          ],
+          "mat": "tiles_white"
+        },
+        {
+          "type": "lamp",
+          "pos": [
+            319.6,
+            2.7,
+            2.2
+          ],
+          "color": "#FFD6A0",
+          "range": 7,
+          "intensity": 1.6
+        }
+      ],
+      "closeup": {
+        "actor": "Shady",
+        "dist": 0.9,
+        "fov": 26,
+        "yawOffset": 0
+      },
+      "fgActors": []
+    },
+    {
+      "id": "CS3_P04",
+      "file": "cs3_p04",
+      "set": "GYM",
+      "lines": 2,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          318.1,
+          1.6,
+          0.8
+        ],
+        "lookAt": [
+          319.4,
+          1.15,
+          2.8
+        ],
+        "fov": 46
+      },
+      "lighting": "night_room",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Adham": {
+          "pos": [
+            319.4,
+            0,
+            2.05
+          ],
+          "yaw": 170,
+          "anim": "TalkA",
+          "freezeAt": 0.3,
+          "headband": true
+        }
+      },
+      "props": [
+        {
+          "type": "room",
+          "pos": [
+            320.0,
+            0,
+            2
+          ],
+          "size": [
+            5,
+            3,
+            4.5
+          ],
+          "wall": "wall",
+          "floor": "floor",
+          "door": {
+            "x": 1.1,
+            "w": 1.1,
+            "h": 2.25,
+            "inside": "glow_trainwin",
+            "broken": true
+          },
+          "window": {
+            "x": -1.4,
+            "y": 1.7,
+            "w": 1.0,
+            "h": 0.9
+          }
+        },
+        {
+          "type": "box",
+          "pos": [
+            319.4,
+            0.76,
+            2.9
+          ],
+          "size": [
+            1.6,
+            0.06,
+            0.8
+          ],
+          "mat": "wood"
+        },
+        {
+          "type": "box",
+          "pos": [
+            319.4,
+            0.37,
+            2.9
+          ],
+          "size": [
+            1.5,
+            0.74,
+            0.7
+          ],
+          "mat": "wood"
+        },
+        {
+          "type": "box",
+          "pos": [
+            319.5,
+            0.795,
+            2.9
+          ],
+          "size": [
+            0.46,
+            0.006,
+            0.32
+          ],
+          "mat": "tiles_white"
+        },
+        {
+          "type": "lamp",
+          "pos": [
+            319.6,
+            2.7,
+            2.2
+          ],
+          "color": "#FFD6A0",
+          "range": 7,
+          "intensity": 1.6
+        }
+      ],
+      "closeup": {
+        "actor": "Adham",
+        "dist": 0.7,
+        "fov": 26,
+        "yawOffset": 0
+      },
+      "fgActors": []
+    },
+    {
+      "id": "CS3_P05",
+      "file": "cs3_p05",
+      "set": "GYM",
+      "lines": 3,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          10,
+          1.5,
+          -3.3
+        ],
+        "lookAt": [
+          10,
+          1.25,
+          0.6
+        ],
+        "fov": 48
+      },
+      "lighting": "fight_night",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Adham": {
+          "pos": [
+            9.0,
+            0,
+            0.5
+          ],
+          "yaw": 90,
+          "anim": "TalkA",
+          "freezeAt": 0.3,
+          "headband": true
+        },
+        "Hamid": {
+          "pos": [
+            8.4,
+            0,
+            1.15
+          ],
+          "yaw": 125,
+          "anim": "TalkA",
+          "freezeAt": 0.6,
+          "ikRightHand": [
+            8.95,
+            1.48,
+            0.7
+          ]
+        },
+        "Salma": {
+          "pos": [
+            10.6,
+            0,
+            0.2
+          ],
+          "yaw": 265,
+          "anim": "TalkA",
+          "freezeAt": 0.4
+        },
+        "Shady": {
+          "pos": [
+            11.2,
+            0,
+            1.2
+          ],
+          "yaw": 255,
+          "anim": "TalkC",
+          "freezeAt": 0.3
+        },
+        "Fares": {
+          "pos": [
+            11.6,
+            0,
+            -0.5
+          ],
+          "yaw": 285,
+          "anim": "TalkA",
+          "freezeAt": 0.55
+        }
+      },
+      "closeup": {
+        "actor": "Hamid",
+        "dist": 0.9,
+        "fov": 26,
+        "yawOffset": 15,
+        "cutAt": 6.5
+      },
+      "fgActors": []
+    },
+    {
+      "id": "CS3_P06",
+      "file": "cs3_p06",
+      "set": "GYM",
+      "lines": 2,
+      "hold": 4.0,
+      "lineHold": 2.4,
+      "camera": {
+        "pos": [
+          3.3,
+          1.6,
+          1.2
+        ],
+        "lookAt": [
+          4.0,
+          1.6,
+          5.4
+        ],
+        "fov": 46
+      },
+      "lighting": "fight_night",
+      "look": {
+        "fill": 1.8
+      },
+      "actors": {
+        "Adham": {
+          "pos": [
+            4.0,
+            0,
+            4.55
+          ],
+          "yaw": 0,
+          "anim": "IdleRelaxed",
+          "freezeAt": 0.3,
+          "headband": true
+        },
+        "AmFathi": {
+          "pos": [
+            3.25,
+            0,
+            4.25
+          ],
+          "yaw": 35,
+          "anim": "TalkA",
+          "freezeAt": 0.5,
+          "ikRightHand": [
+            3.85,
+            1.47,
+            4.55
+          ]
+        }
+      },
+      "props": [
+        {
+          "type": "box",
+          "pos": [
+            4.0,
+            1.15,
+            5.42
+          ],
+          "size": [
+            1.3,
+            2.3,
+            0.04
+          ],
+          "mat": "dark"
+        },
+        {
+          "type": "box",
+          "pos": [
+            3.3,
+            1.2,
+            5.38
+          ],
+          "size": [
+            0.12,
+            2.45,
+            0.08
+          ],
+          "mat": "wood"
+        },
+        {
+          "type": "box",
+          "pos": [
+            4.7,
+            1.2,
+            5.38
+          ],
+          "size": [
+            0.12,
+            2.45,
+            0.08
+          ],
+          "mat": "wood"
+        },
+        {
+          "type": "box",
+          "pos": [
+            4.0,
+            2.4,
+            5.38
+          ],
+          "size": [
+            1.52,
+            0.12,
+            0.08
+          ],
+          "mat": "wood"
+        }
+      ],
+      "closeup": {
+        "actor": "AmFathi",
+        "dist": 0.9,
+        "fov": 26,
+        "yawOffset": -25
+      },
+      "fgActors": []
+    }
+  ],
+  "pages": [
+    {
+      "panels": [
+        {
+          "shot": "CS3_P01",
+          "img": "cs3_p01.jpg",
+          "quad": [
+            [
+              -0.0,
+              0.4735
+            ],
+            [
+              -0.0,
+              1.0
+            ],
+            [
+              0.7172,
+              1.0
+            ],
+            [
+              0.6497,
+              0.506
+            ]
+          ]
+        },
+        {
+          "shot": "CS3_P01",
+          "img": "cs3_p01_cu.jpg",
+          "quad": [
+            [
+              0.6603,
+              0.5065
+            ],
+            [
+              0.7278,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.5235
+            ]
+          ]
+        },
+        {
+          "shot": "CS3_P02",
+          "img": "cs3_p02.jpg",
+          "quad": [
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              0.4521
+            ],
+            [
+              0.3622,
+              0.4703
+            ],
+            [
+              0.4297,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "shot": "CS3_P02",
+          "img": "cs3_p02_cu.jpg",
+          "quad": [
+            [
+              0.4403,
+              -0.0
+            ],
+            [
+              0.3727,
+              0.4708
+            ],
+            [
+              0.6795,
+              0.4861
+            ],
+            [
+              0.6097,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "shot": "CS3_P03",
+          "img": "cs3_p03.jpg",
+          "quad": [
+            [
+              0.6203,
+              -0.0
+            ],
+            [
+              0.6901,
+              0.4866
+            ],
+            [
+              1.0,
+              0.5021
+            ],
+            [
+              1.0,
+              -0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "CS3_P03",
+          "img": "cs3_p03_cu.jpg",
+          "quad": [
+            [
+              -0.0,
+              0.5595
+            ],
+            [
+              -0.0,
+              1.0
+            ],
+            [
+              0.2375,
+              1.0
+            ],
+            [
+              0.3045,
+              0.5443
+            ]
+          ]
+        },
+        {
+          "shot": "CS3_P04",
+          "img": "cs3_p04.jpg",
+          "quad": [
+            [
+              0.3151,
+              0.5437
+            ],
+            [
+              0.2481,
+              1.0
+            ],
+            [
+              0.6964,
+              1.0
+            ],
+            [
+              0.627,
+              0.5281
+            ]
+          ]
+        },
+        {
+          "shot": "CS3_P04",
+          "img": "cs3_p04_cu.jpg",
+          "quad": [
+            [
+              0.6375,
+              0.5276
+            ],
+            [
+              0.707,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.5095
+            ]
+          ]
+        },
+        {
+          "shot": "CS3_P05",
+          "img": "cs3_p05.jpg",
+          "quad": [
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              0.5381
+            ],
+            [
+              0.6937,
+              0.5035
+            ],
+            [
+              0.6264,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "shot": "CS3_P05",
+          "img": "cs3_p05_cu.jpg",
+          "quad": [
+            [
+              0.6369,
+              -0.0
+            ],
+            [
+              0.7041,
+              0.5029
+            ],
+            [
+              1.0,
+              0.4881
+            ],
+            [
+              1.0,
+              -0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "CS3_P06",
+          "img": "cs3_p06.jpg",
+          "quad": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "pushTo": 1.06
+        },
+        {
+          "shot": "CS3_P06",
+          "img": "cs3_p06_cu.jpg",
+          "quad": [
+            [
+              0.635,
+              0.5
+            ],
+            [
+              0.665,
+              0.955
+            ],
+            [
+              0.975,
+              0.935
+            ],
+            [
+              0.958,
+              0.475
+            ]
+          ],
+          "inset": true
+        }
+      ]
+    }
+  ],
+  "lightingPresets": {
+    "sunset_golden": {
+      "sunColor": "#FFB066",
+      "sunIntensity": 1.35,
+      "sunPitch": 8,
+      "sunYaw": 180,
+      "ambientSky": "#5B4A6B",
+      "ambientEquator": "#F5B65E",
+      "ambientGround": "#2A2230",
+      "fog": "#E8A878",
+      "fogDensity": 0.006,
+      "background": "gradient #F5B65E → #5B4A6B"
+    },
+    "late_golden": {
+      "sunColor": "#FFA35C",
+      "sunIntensity": 1.15,
+      "sunPitch": 5,
+      "sunYaw": 250,
+      "ambientSky": "#55607F",
+      "ambientEquator": "#E0A070",
+      "ambientGround": "#2A2420",
+      "practicalsOn": false
+    },
+    "golden_indoor": {
+      "sunColor": "#FFC27A",
+      "sunIntensity": 0.9,
+      "sunPitch": 12,
+      "sunYaw": 260,
+      "ambientSky": "#4A4A5A",
+      "ambientEquator": "#C08060",
+      "ambientGround": "#201A18",
+      "extraLamp": {
+        "pos": [
+          2.2,
+          2.4,
+          5.0
+        ],
+        "color": "#FFD9A0",
+        "range": 3.5,
+        "intensity": 1.6
+      }
+    },
+    "dusk": {
+      "sunColor": "#E88A4A",
+      "sunIntensity": 0.55,
+      "sunPitch": 1,
+      "sunYaw": 255,
+      "ambientSky": "#3A4A6B",
+      "ambientEquator": "#7A6070",
+      "ambientGround": "#1C1C26",
+      "practicalsOn": false
+    },
+    "blue_hour": {
+      "sunIntensity": 0.0,
+      "ambientSky": "#24314A",
+      "ambientEquator": "#3A3A50",
+      "ambientGround": "#14141C",
+      "practicalsOn": true
+    },
+    "fight_night": {
+      "note": "the training level's own night lighting, unchanged",
+      "ringSpot": {
+        "pos": [
+          65,
+          6.5,
+          0
+        ],
+        "color": "#FFE6BF",
+        "angle": 70,
+        "intensity": 3.0
+      },
+      "practicalsOn": true
+    },
+    "tungsten_room": {
+      "sunIntensity": 0.0,
+      "ambientSky": "#3A2E28",
+      "ambientEquator": "#5A4030",
+      "ambientGround": "#1A1410",
+      "fog": "#1A1410",
+      "practicalsOn": false
+    },
+    "night_room": {
+      "sunIntensity": 0.0,
+      "ambientSky": "#26304A",
+      "ambientEquator": "#2E2E3C",
+      "ambientGround": "#101014",
+      "fog": "#0E1018",
+      "practicalsOn": false
+    },
+    "dawn": {
+      "sunColor": "#FF9E7A",
+      "sunIntensity": 0.9,
+      "sunPitch": 5,
+      "sunYaw": 180,
+      "ambientSky": "#6A6E94",
+      "ambientEquator": "#D99A84",
+      "ambientGround": "#2A2028",
+      "fog": "#E3A88E",
+      "practicalsOn": false
+    },
+    "morning": {
+      "sunColor": "#FFE2B8",
+      "sunIntensity": 1.15,
+      "sunPitch": 28,
+      "sunYaw": 40,
+      "ambientSky": "#9BB3D6",
+      "ambientEquator": "#C9B49A",
+      "ambientGround": "#4A4038",
+      "fog": "#C9D6E6",
+      "practicalsOn": false
+    },
+    "day_office": {
+      "sunIntensity": 0.0,
+      "ambientSky": "#B8C4D8",
+      "ambientEquator": "#C8B8A0",
+      "ambientGround": "#4A443C",
+      "fog": "#C9D6E6",
+      "practicalsOn": false
+    }
+  }
+}

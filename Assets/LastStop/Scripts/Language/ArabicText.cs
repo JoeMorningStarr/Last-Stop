@@ -111,7 +111,7 @@ public static class ArabicText
 
     // Reverse for right-to-left display, but keep runs of numbers / Latin text in their own order.
     // Spaces and signs that sit between two Latin pieces (as in "Left Ctrl / L2") stay inside the run.
-    static string Reverse(string s)
+    public static string Reverse(string s)
     {
         var outp = new StringBuilder(s.Length);
         int i = s.Length - 1;

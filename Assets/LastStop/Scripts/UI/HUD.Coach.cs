@@ -14,7 +14,7 @@ public partial class HUD
         var ga = GameAssets.I;
         coachRoot = Panel("Coach", gameplayRoot.transform, new Vector2(0f, 1f), new Vector2(22f, -206f), new Vector2(780f, 176f), Dark, ga != null ? ga.spPanel : null);
         Picture(ga != null ? ga.portraitCoach : null, coachRoot, new Vector2(0f, 1f), new Vector2(10f, -10f), new Vector2(156f, 156f));
-        bool ar = Loc.Arabic;
+        bool ar = false;   // built left-to-right; the Arabic layout mirrors it (Rtl.cs)
         var nameAlign = ar ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
         coachName = Label("COACH SALIM", coachRoot, new Vector2(0f, 1f), new Vector2(180f, -8f), new Vector2(580f, 32f), 24, nameAlign, Orange);
         coachLine = Label("", coachRoot, new Vector2(0f, 1f), new Vector2(180f, -42f), new Vector2(580f, 76f), 22, ar ? TextAnchor.UpperRight : TextAnchor.UpperLeft, Cream, false);
@@ -23,6 +23,7 @@ public partial class HUD
         coachGoalBar = Panel("GoalFill", goalBack, new Vector2(0f, 0.5f), new Vector2(0f, 0f), new Vector2(0f, 36f), new Color(0.95f, 0.58f, 0.2f, 0.35f), ga != null ? ga.spBarFill : null).GetComponent<Image>();
         coachGoal = Label("", goalBack, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(560f, 34f), 20, ar ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft, new Color(1f, 0.85f, 0.3f), false);
         coachRoot.gameObject.SetActive(false);
+        Rtl.Mirror(coachRoot);   // Arabic: right-to-left
     }
 
     // line and goal are English keys or already translated text; progress 0..1 fills the goal bar
